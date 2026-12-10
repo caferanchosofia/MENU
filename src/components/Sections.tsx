@@ -1,5 +1,5 @@
 import { CONTACT, IMG } from "../data/menu";
-import { BikeryLogo, CowbarLogo, LaCrepeLogo, Ornament, RanchoSofiaLogo, SectionTitle, TorazoLogo } from "./Brand";
+import { BikeryLogo, CountryWingsLogo, CowbarLogo, LaCrepeLogo, Ornament, RanchoSofiaLogo, SectionTitle, TorazoGourmetLogo, TorazoLogo } from "./Brand";
 import { SocialFollow } from "./SocialFollow";
 import {
   ArrowUpRightIcon,
@@ -8,6 +8,7 @@ import {
   CoffeeIcon,
   CrepeIcon,
   BullIcon,
+  CakeIcon,
   GlassIcon,
   MapPinIcon,
   PhoneIcon,
@@ -27,7 +28,7 @@ export function Story() {
             <div className="relative overflow-hidden rounded-[30px] border border-cream/10 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]">
               <img
                 src="/historia-rancho-sofia.jpg"
-                alt="Rancho Sofía: los cinco locales bajo un mismo techo"
+                alt="Rancho Sofía: siete cartas bajo un mismo techo"
                 className="aspect-[4/3] h-auto w-full object-cover object-center"
                 loading="lazy"
               />
@@ -37,7 +38,7 @@ export function Story() {
                   un mismo techo
                 </p>
                 <p className="mt-2 max-w-[280px] font-display text-[1.45rem] leading-tight text-cream">
-                  Cinco cartas, una sola mesa compartida.
+                  Siete cartas, una sola mesa compartida.
                 </p>
               </div>
             </div>
@@ -54,7 +55,7 @@ export function Story() {
                   Hecho con amor
                 </p>
                 <p className="mt-0.5 font-display text-[1rem] leading-tight text-ink">
-                  Cinco sabores
+                  Siete sabores
                 </p>
               </div>
             </div>
@@ -73,11 +74,11 @@ export function Story() {
               tone="light"
               title={
                 <>
-                  Cinco locales,{" "}
+                  Siete cartas,{" "}
                   <span className="italic text-gold">una sola casa.</span>
                 </>
               }
-              description="Rancho Sofía nació en medio de la naturaleza, en Flores, Comayagua. Bajo un mismo techo están Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo y Cowbar: cinco cartas, el mismo rancho."
+              description="Rancho Sofía nació en medio de la naturaleza, en Flores, Comayagua. Bajo un mismo techo encuentras Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo, Cowbar, Country Wings y El Torazo Gourmet: siete cartas, el mismo rancho."
             />
 
             <div className="mt-8 space-y-5">
@@ -151,11 +152,33 @@ export function Story() {
                   </p>
                 </div>
               </div>
+              <div className="flex gap-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#ee242c]/35 bg-[#ee242c]/10 text-[#ff555b]">
+                  <CakeIcon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-display text-[1.3rem] leading-none text-cream">Country Wings</h3>
+                  <p className="mt-1.5 max-w-md text-[12.5px] font-light leading-relaxed text-cream/55">
+                    Alitas, combos, pupusas y snacks para compartir.
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#d9ad42]/35 bg-[#d9ad42]/10 text-[#e9c45f]">
+                  <BullIcon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-display text-[1.3rem] leading-none text-cream">El Torazo Gourmet</h3>
+                  <p className="mt-1.5 max-w-md text-[12.5px] font-light leading-relaxed text-cream/55">
+                    Cortes, mariscos, pastas, sopas y platos para compartir.
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="mt-8 grid grid-cols-3 gap-3 border-y border-cream/10 py-5">
               {[
-                { value: "5", label: "Locales" },
+                { value: "7", label: "Cartas" },
                 { value: "+80", label: "Recetas de la casa" },
                 { value: "100%", label: "Hecho a mano" },
               ].map((stat) => (
@@ -207,8 +230,20 @@ export function Story() {
                   Cowbar
                 </p>
               </div>
+              <div className="flex flex-col items-center">
+                <CountryWingsLogo size={72} className="shadow-lg" />
+                <p className="mt-2 font-sans text-[8px] uppercase tracking-[0.16em] text-cream/50">
+                  Country Wings
+                </p>
+              </div>
+              <div className="flex flex-col items-center">
+                <TorazoGourmetLogo size={72} className="shadow-lg" />
+                <p className="mt-2 font-sans text-[8px] uppercase tracking-[0.16em] text-cream/50">
+                  Torazo Gourmet
+                </p>
+              </div>
               <p className="min-w-[140px] flex-1 font-display text-[1.35rem] italic leading-snug text-cream/70">
-                Cinco locales, una misma casa{" "}
+                Siete cartas, una misma casa{" "}
                 <span className="not-italic font-medium text-cream">
                   Rancho Sofía.
                 </span>
@@ -220,7 +255,7 @@ export function Story() {
                 href="#carta"
                 className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 font-sans text-[9.5px] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:bg-gold-light"
               >
-                Ver las cinco cartas
+                Ver las siete cartas
                 <ArrowUpRightIcon className="h-3.5 w-3.5" />
               </a>
               <div className="flex items-center gap-1 text-gold">
@@ -257,11 +292,11 @@ export function Visit() {
               tone="light"
               title={
                 <>
-                  Los cinco locales{" "}
+                  Las siete cartas{" "}
                   <span className="italic text-gold">te esperan.</span>
                 </>
               }
-              description="En Flores, Comayagua: café, crepería, repostería, restaurante y bar bajo el mismo techo. Ven a Rancho Sofía."
+              description="En Flores, Comayagua: café, crepería, repostería, restaurante, bar, Country Wings y El Torazo Gourmet bajo el mismo techo."
             />
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -408,7 +443,7 @@ export function Visit() {
                     Rancho Sofía
                   </p>
                   <p className="mt-1 font-display text-[1.15rem] leading-none text-cream">
-                    Café · Crêpe · Bikery · El Torazo
+                    Siete cartas · Rancho Sofía
                   </p>
                   <p className="mt-1.5 flex items-center gap-1.5 font-sans text-[9px] text-cream/45">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -443,7 +478,7 @@ export function Visit() {
         <div className="mt-16 flex flex-col items-center gap-4 border-t border-cream/10 pt-9 text-center">
           <Ornament />
           <p className="max-w-lg font-display text-[1.55rem] italic leading-snug text-cream/55">
-            «Cinco locales. Una sola casa. Sin prisa.»
+            «Siete cartas. Una sola casa. Sin prisa.»
           </p>
           <p className="font-script text-[24px] leading-none text-pink/70">
             te esperamos pronto

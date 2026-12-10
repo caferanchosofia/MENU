@@ -33,7 +33,7 @@ function Tag({
   accent,
 }: {
   children: React.ReactNode;
-  accent: "gold" | "pink" | "mint" | "amber" | "wood";
+  accent: "gold" | "pink" | "mint" | "amber" | "wood" | "red";
 }) {
   const tone =
     accent === "pink"
@@ -44,7 +44,9 @@ function Tag({
           ? "bg-amber/20 text-amber-deep"
           : accent === "wood"
             ? "bg-wood/20 text-wood-deep"
-            : "bg-gold/20 text-gold-deep";
+            : accent === "red"
+              ? "bg-[#ee242c]/20 text-[#ff555b]"
+              : "bg-gold/20 text-gold-deep";
   return (
     <span
       className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] ${tone}`}
@@ -84,7 +86,9 @@ export function Menu() {
   }, [query]);
 
   const accent = activeVenue.accent;
+  const isCountry = activeVenue.id === "country";
   const searching = query.trim().length > 0;
+  const nextVenue = VENUES[(VENUES.findIndex((entry) => entry.id === venue) + 1) % VENUES.length];
 
   const switchVenue = (id: VenueId) => {
     setVenue(id);
@@ -93,71 +97,75 @@ export function Menu() {
   };
 
   return (
-    <section id="carta" className="relative scroll-mt-[96px] bg-cream py-8 lg:scroll-mt-[112px] lg:py-28">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-60">
-        <div className="absolute -left-40 top-20 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(201,169,110,0.18),transparent_68%)]" />
-        <div className="absolute -right-52 top-[42%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(236,111,166,0.14),transparent_68%)]" />
+    <section
+      id="carta"
+      className={`relative scroll-mt-[96px] py-8 lg:scroll-mt-[112px] lg:py-28 ${isCountry ? "bg-[#080808] text-cream" : "bg-cream text-ink"}`}
+    >
+      <div className={`pointer-events-none absolute inset-0 overflow-hidden ${isCountry ? "opacity-70" : "opacity-60"}`}>
+        <div className={`absolute -left-40 top-20 h-[500px] w-[500px] rounded-full ${isCountry ? "bg-[radial-gradient(circle,rgba(238,36,44,0.13),transparent_68%)]" : "bg-[radial-gradient(circle,rgba(201,169,110,0.18),transparent_68%)]"}`} />
+        <div className={`absolute -right-52 top-[42%] h-[560px] w-[560px] rounded-full ${isCountry ? "bg-[radial-gradient(circle,rgba(238,36,44,0.08),transparent_68%)]" : "bg-[radial-gradient(circle,rgba(236,111,166,0.14),transparent_68%)]"}`} />
       </div>
 
       <div className="relative mx-auto max-w-[1360px] px-5 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="lg:hidden">
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-deep">Nuestra carta</p>
-            <h2 className="mt-1 font-display text-[2rem] leading-tight text-ink">Las cinco cartas</h2>
+            <p className={`font-sans text-[10px] font-semibold uppercase tracking-[0.2em] ${isCountry ? "text-[#ff555b]" : "text-gold-deep"}`}>Nuestra carta</p>
+            <h2 className={`mt-1 font-display text-[2rem] leading-tight ${isCountry ? "text-cream" : "text-ink"}`}>Las siete cartas</h2>
           </div>
           <div className="hidden lg:block"><SectionTitle
             kicker="Nuestra carta"
+            tone={isCountry ? "light" : "dark"}
             title={
               <>
-                Cinco locales.
+                Siete cartas.
                 <br />
-                <span className="italic text-gold-deep">Cinco cartas.</span>
+                <span className={`italic ${isCountry ? "text-[#ff555b]" : "text-gold-deep"}`}>Una sola casa.</span>
               </>
             }
-            description="Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo y Cowbar. Elige el local y mira su menú."
+            description="Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo, Cowbar, Country Wings y El Torazo Gourmet. Elige una carta."
           /></div>
 
           <div className="w-full shrink-0 lg:w-[360px]">
             <label className="relative block">
               <span className="sr-only">Buscar en la carta</span>
-              <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink/40" />
+              <SearchIcon className={`pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 ${isCountry ? "text-cream/45" : "text-ink/40"}`} />
               <input
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Busca sopa, taco, latte, brownie…"
-                className="h-[54px] w-full rounded-full border border-ink/15 bg-cream-2 pl-11 pr-11 font-sans text-[16px] text-ink placeholder:text-ink/35 transition-colors focus:border-gold-deep focus:outline-none"
+                placeholder="Busca alitas, pupusas, sopa, latte…"
+                className={`h-[54px] w-full rounded-full border pl-11 pr-11 font-sans text-[16px] transition-colors focus:outline-none ${isCountry ? "border-cream/15 bg-[#141414] text-cream placeholder:text-cream/35 focus:border-[#ee242c]" : "border-ink/15 bg-cream-2 text-ink placeholder:text-ink/35 focus:border-gold-deep"}`}
               />
               {query ? (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Limpiar búsqueda"
-                  className="absolute right-3 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-ink/5 text-ink/60 hover:bg-ink/10"
+                  className={`absolute right-3 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full ${isCountry ? "bg-cream/10 text-cream/70 hover:bg-cream/15" : "bg-ink/5 text-ink/60 hover:bg-ink/10"}`}
                 >
                   <XIcon className="h-3.5 w-3.5" />
                 </button>
               ) : null}
             </label>
-            <p className="mt-2.5 pl-2 font-sans text-[11px] text-ink/50">
+            <p className={`mt-2.5 pl-2 font-sans text-[11px] ${isCountry ? "text-cream/50" : "text-ink/50"}`}>
               Precios en Lempiras · L.
             </p>
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:mt-10 lg:grid-cols-5">
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:mt-10 lg:grid-cols-4 xl:grid-cols-7">
           {VENUES.map((entry) => {
             const active = entry.id === venue;
-            const label =
-              entry.id === "cafe"
-                ? "Café"
-                : entry.id === "crepe"
-                  ? "La Crêpe"
-                  : entry.id === "bikery"
-                    ? "Bikery"
-                    : entry.id === "cowbar"
-                      ? "Cowbar"
-                      : "El Torazo";
+            const labels: Record<VenueId, string> = {
+              cafe: "Café",
+              crepe: "La Crêpe",
+              bikery: "Bikery",
+              torazo: "El Torazo",
+              cowbar: "Cowbar",
+              country: "Country",
+              gourmet: "Gourmet",
+            };
+            const label = labels[entry.id];
             return (
               <button
                 key={entry.id}
@@ -175,17 +183,25 @@ export function Menu() {
                           ? "border-amber-deep bg-amber-deep text-ink"
                           : entry.id === "cowbar"
                             ? "border-wood-deep bg-wood-deep text-cream"
-                            : "border-ink bg-ink text-cream"
-                    : "border-ink/12 bg-cream-2 text-ink hover:border-ink/35 hover:bg-white"
+                            : entry.id === "country"
+                              ? "border-[#ee242c] bg-[#e21d26] text-white"
+                              : entry.id === "gourmet"
+                                ? "border-[#d6a72e] bg-[#d6a72e] text-[#17130c]"
+                                : "border-ink bg-ink text-cream"
+                    : isCountry
+                      ? "border-cream/15 bg-[#141414] text-cream/90 hover:border-cream/35 hover:bg-[#1b1b1b]"
+                      : "border-ink/12 bg-cream-2 text-ink hover:border-ink/35 hover:bg-white"
                 }`}
               >
                 <span
                   className={`grid h-8 w-8 shrink-0 sm:h-11 sm:w-11 place-items-center rounded-full border ${
                     active
-                      ? entry.id === "torazo"
+                      ? entry.id === "torazo" || entry.id === "gourmet"
                         ? "border-ink/20 bg-ink/10 text-ink"
                         : "border-cream/25 bg-cream/10 text-cream"
-                      : "border-ink/15 bg-cream text-ink/55"
+                      : isCountry
+                        ? "border-cream/15 bg-[#080808] text-cream/70"
+                        : "border-ink/15 bg-cream text-ink/55"
                   }`}
                 >
                   {entry.id === "cafe" ? (
@@ -196,6 +212,10 @@ export function Menu() {
                     <BullIcon className="h-4 w-4 sm:h-5 sm:w-5" />
                   ) : entry.id === "cowbar" ? (
                     <GlassIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+                  ) : entry.id === "country" ? (
+                    <CakeIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+                  ) : entry.id === "gourmet" ? (
+                    <BullIcon className="h-4 w-4 sm:h-5 sm:w-5" />
                   ) : (
                     <CrepeIcon className="h-4 w-4 sm:h-5 sm:w-5" />
                   )}
@@ -207,10 +227,12 @@ export function Menu() {
                   <span
                     className={`mt-1 hidden sm:block font-sans text-[11px] ${
                       active
-                        ? entry.id === "torazo"
+                        ? entry.id === "torazo" || entry.id === "gourmet"
                           ? "text-ink/60"
                           : "text-cream/70"
-                        : "text-ink/45"
+                        : isCountry
+                          ? "text-cream/50"
+                          : "text-ink/45"
                     }`}
                   >
                     {entry.tagline}
@@ -221,19 +243,33 @@ export function Menu() {
           })}
         </div>
 
+        {(venue === "country" || venue === "gourmet") && !searching ? (
+          <div className={`mt-6 flex items-center gap-3 rounded-[20px] border p-3 lg:hidden ${isCountry ? "border-[#ee242c]/30 bg-[#111]" : "border-[#d6a72e]/30 bg-[#14120e]"}`}>
+            <img
+              src={activeCategory.image}
+              alt={activeCategory.imageAlt}
+              className="h-[68px] w-[68px] shrink-0 rounded-full border border-white/10 bg-black object-cover"
+            />
+            <div className="min-w-0">
+              <p className={`font-display text-[1.3rem] leading-tight ${isCountry ? "text-[#ff555b]" : "text-[#e9c45f]"}`}>{activeVenue.name}</p>
+              <p className="mt-1 font-sans text-[12px] text-cream/60">{activeVenue.tagline}</p>
+            </div>
+          </div>
+        ) : null}
+
         {searching ? (
           <div className="mt-12">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="eyebrow text-gold-deep">Buscando en toda la carta</p>
-                <h3 className="mt-2 text-[1.9rem] leading-tight text-ink">
-                  “{query.trim()}” <span className="text-ink/35">· {results.length} resultados</span>
+                <p className={`eyebrow ${isCountry ? "text-[#ff555b]" : "text-gold-deep"}`}>Buscando en las siete cartas</p>
+                <h3 className={`mt-2 text-[1.9rem] leading-tight ${isCountry ? "text-cream" : "text-ink"}`}>
+                  “{query.trim()}” <span className={isCountry ? "text-cream/40" : "text-ink/35"}>· {results.length} resultados</span>
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 font-sans text-[9.5px] uppercase tracking-[0.16em] text-ink/60 hover:border-ink/40 hover:text-ink"
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-sans text-[9.5px] uppercase tracking-[0.16em] ${isCountry ? "border-cream/20 text-cream/70 hover:border-cream/50 hover:text-cream" : "border-ink/15 text-ink/60 hover:border-ink/40 hover:text-ink"}`}
               >
                 <XIcon className="h-3.5 w-3.5" />
                 Limpiar
@@ -314,7 +350,7 @@ export function Menu() {
           </div>
         ) : (
           <>
-            <div className="sticky top-[96px] z-30 -mx-5 mt-8 border-y border-ink/10 bg-cream/95 backdrop-blur-md sm:-mx-6 lg:top-[112px] lg:-mx-10">
+            <div className={`sticky top-[96px] z-30 -mx-5 mt-8 border-y backdrop-blur-md sm:-mx-6 lg:top-[112px] lg:-mx-10 ${isCountry ? "border-cream/10 bg-[#080808]/95" : "border-ink/10 bg-cream/95"}`}>
               <div className="no-scrollbar flex items-center gap-1 overflow-x-auto px-5 sm:px-6 lg:px-10">
                 {activeVenue.categories.map((category) => {
                   const active = category.id === activeCategory.id;
@@ -324,7 +360,9 @@ export function Menu() {
                       type="button"
                       onClick={() => setActiveCategoryId(category.id)}
                       className={`relative shrink-0 whitespace-nowrap px-3.5 py-3.5 font-sans text-[13px] font-medium tracking-[0.04em] transition-colors ${
-                        active ? "text-ink" : "text-ink/45 hover:text-ink/80"
+                        active
+                          ? isCountry ? "text-cream" : "text-ink"
+                          : isCountry ? "text-cream/50 hover:text-cream/80" : "text-ink/45 hover:text-ink/80"
                       }`}
                     >
                       {category.name}
@@ -339,7 +377,9 @@ export function Menu() {
                                   ? "bg-amber-deep"
                                   : accent === "wood"
                                     ? "bg-wood-deep"
-                                    : "bg-gold-deep"
+                                    : accent === "red"
+                                      ? "bg-[#ee242c]"
+                                      : "bg-gold-deep"
                             : "bg-transparent"
                         }`}
                       />
@@ -370,7 +410,9 @@ export function Menu() {
                               ? "border-amber/40 bg-amber/15 text-amber-soft"
                               : accent === "wood"
                                 ? "border-wood/40 bg-wood/15 text-wood-soft"
-                                : "border-gold/40 bg-gold/15 text-gold-light"
+                                : accent === "red"
+                                  ? "border-[#ee242c]/40 bg-[#ee242c]/15 text-[#ff7a7f]"
+                                  : "border-gold/40 bg-gold/15 text-gold-light"
                       }`}
                     >
                       {activeCategory.kicker}
@@ -388,7 +430,7 @@ export function Menu() {
                     </div>
                   </div>
 
-                  <div className="mt-3 flex items-center gap-3 rounded-2xl border border-ink/10 bg-cream-2 px-4 py-3.5">
+                  <div className={`mt-3 flex items-center gap-3 rounded-2xl border px-4 py-3.5 ${isCountry ? "border-cream/10 bg-[#121212]" : "border-ink/10 bg-cream-2"}`}>
                     <SparkleIcon
                       className={`h-4 w-4 shrink-0 ${
                         accent === "pink"
@@ -399,10 +441,12 @@ export function Menu() {
                               ? "text-amber-deep"
                               : accent === "wood"
                                 ? "text-wood-deep"
-                                : "text-gold-deep"
+                                : accent === "red"
+                                  ? "text-[#ff555b]"
+                                  : "text-gold-deep"
                       }`}
                     />
-                    <p className="font-sans text-[13px] leading-relaxed text-ink/60">
+                    <p className={`font-sans text-[13px] leading-relaxed ${isCountry ? "text-cream/65" : "text-ink/60"}`}>
                       {activeCategory.items.length} opciones · pedí en barra o en tu mesa.
                     </p>
                   </div>
@@ -410,35 +454,35 @@ export function Menu() {
               </aside>
 
               <div className="order-1 lg:order-2">
-                <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/10 pb-3">
+                <div className={`flex flex-wrap items-end justify-between gap-4 border-b pb-3 ${isCountry ? "border-cream/15" : "border-ink/10"}`}>
                   <div>
-                    <p className="font-sans text-[12px] text-ink/45">{activeCategory.kicker}</p>
-                    <h3 className="mt-1 text-[1.85rem] leading-none text-ink lg:text-[2.4rem]">
+                    <p className={`font-sans text-[12px] ${isCountry ? "text-cream/50" : "text-ink/45"}`}>{activeCategory.kicker}</p>
+                    <h3 className={`mt-1 text-[1.85rem] leading-none lg:text-[2.4rem] ${isCountry ? "text-cream" : "text-ink"}`}>
                       {activeCategory.name}
                     </h3>
                   </div>
-                  <p className="pb-1 font-sans text-[12px] text-ink/45">Lempiras · L.</p>
+                  <p className={`pb-1 font-sans text-[12px] ${isCountry ? "text-cream/50" : "text-ink/45"}`}>Lempiras · L.</p>
                 </div>
 
-                <ul className="mt-1 divide-y divide-ink/10">
+                <ul className={`mt-1 divide-y ${isCountry ? "divide-cream/10" : "divide-ink/10"}`}>
                   {activeCategory.items.map((item) => (
                     <li key={item.id} className="py-1">
                       <div className="group py-3.5">
                         <div className="flex items-start gap-3">
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h4 className="font-display text-[1.5rem] leading-tight text-ink sm:text-[1.7rem]">
+                              <h4 className={`font-display text-[1.5rem] leading-tight sm:text-[1.7rem] ${isCountry ? "text-cream" : "text-ink"}`}>
                                 {item.name}
                               </h4>
                               {item.tag ? <Tag accent={accent}>{item.tag}</Tag> : null}
                             </div>
                             {item.description ? (
-                              <p className="mt-1.5 text-[14px] leading-relaxed text-ink/55">
+                              <p className={`mt-1.5 text-[14px] leading-relaxed ${isCountry ? "text-cream/60" : "text-ink/55"}`}>
                                 {item.description}
                               </p>
                             ) : null}
                           </div>
-                          <span className="shrink-0 pt-1 font-sans text-[17px] font-semibold tabular-nums text-ink sm:text-[18px]">
+                          <span className={`shrink-0 pt-1 font-sans text-[17px] font-semibold tabular-nums sm:text-[18px] ${isCountry ? "text-cream" : "text-ink"}`}>
                             {itemPriceLabel(item)}
                           </span>
                         </div>
@@ -448,7 +492,7 @@ export function Menu() {
                             {item.variants.map((variant) => (
                               <span
                                 key={variant.label}
-                                className="rounded-full border border-ink/15 bg-cream-2 px-3.5 py-1.5 font-sans text-[13px] font-medium text-ink/80"
+                                className={`rounded-full border px-3.5 py-1.5 font-sans text-[13px] font-medium ${isCountry ? "border-cream/15 bg-[#151515] text-cream/80" : "border-ink/15 bg-cream-2 text-ink/80"}`}
                               >
                                 {variant.label} · {priceLabel(variant.price)}
                               </span>
@@ -469,7 +513,7 @@ export function Menu() {
                         key={category.id}
                         type="button"
                         onClick={() => setActiveCategoryId(category.id)}
-                        className="group flex items-center gap-3 rounded-2xl border border-ink/12 bg-cream-2 p-2.5 text-left transition-colors hover:border-ink/30 hover:bg-white"
+                        className={`group flex items-center gap-3 rounded-2xl border p-2.5 text-left transition-colors ${isCountry ? "border-cream/12 bg-[#131313] hover:border-cream/30 hover:bg-[#1b1b1b]" : "border-ink/12 bg-cream-2 hover:border-ink/30 hover:bg-white"}`}
                       >
                         <img
                           src={category.image}
@@ -478,68 +522,51 @@ export function Menu() {
                           loading="lazy"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="block font-sans text-[11px] text-ink/40">
+                          <span className={`block font-sans text-[11px] ${isCountry ? "text-cream/40" : "text-ink/40"}`}>
                             Sigue explorando
                           </span>
-                          <span className="mt-0.5 block truncate font-display text-[1.2rem] text-ink">
+                          <span className={`mt-0.5 block truncate font-display text-[1.2rem] ${isCountry ? "text-cream" : "text-ink"}`}>
                             {category.name}
                           </span>
                         </span>
-                        <ArrowRightIcon className="mr-1 h-4 w-4 shrink-0 text-ink/30 transition-transform group-hover:translate-x-0.5" />
+                        <ArrowRightIcon className={`mr-1 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 ${isCountry ? "text-cream/35" : "text-ink/30"}`} />
                       </button>
                     ))}
                 </div>
 
-                <p className="mt-5 flex items-center gap-2 font-sans text-[13px] text-ink/45">
-                  <SparkleIcon className="h-3 w-3 text-gold-deep" />
+                <p className={`mt-5 flex items-center gap-2 font-sans text-[13px] ${isCountry ? "text-cream/50" : "text-ink/45"}`}>
+                  <SparkleIcon className={`h-3 w-3 ${isCountry ? "text-[#ff555b]" : "text-gold-deep"}`} />
                   ¿Alergias o algún ajuste? Avísanos en barra y lo preparamos contigo.
                 </p>
               </div>
             </div>
 
-            <div className="mt-14 flex flex-col items-center gap-4 border-t border-ink/10 pt-9 text-center">
-              <Ornament tone="dark" />
-              <p className="font-display text-[1.5rem] italic text-ink/60">
+            <div className={`mt-14 flex flex-col items-center gap-4 border-t pt-9 text-center ${isCountry ? "border-cream/15" : "border-ink/10"}`}>
+              <Ornament tone={isCountry ? "gold" : "dark"} />
+              <p className={`font-display text-[1.5rem] italic ${isCountry ? "text-cream/65" : "text-ink/60"}`}>
                 Hecho despacio, servido con cariño.
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  const index = VENUES.findIndex((entry) => entry.id === venue);
-                  switchVenue(VENUES[(index + 1) % VENUES.length].id);
-                }}
+                onClick={() => switchVenue(nextVenue.id)}
                 className={`inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 font-sans text-[10px] font-medium uppercase tracking-[0.16em] transition-colors ${
-                  venue === "cafe"
-                    ? "bg-pink-deep text-cream hover:bg-pink"
-                    : venue === "crepe"
-                      ? "bg-mint-deep text-cream hover:bg-mint"
-                      : venue === "bikery"
-                        ? "bg-amber-deep text-ink hover:bg-amber"
-                        : venue === "torazo"
-                          ? "bg-wood-deep text-cream hover:bg-wood"
-                          : "bg-ink text-cream hover:bg-coal"
+                  nextVenue.id === "country"
+                    ? "bg-[#e21d26] text-white hover:bg-[#f12c35]"
+                    : nextVenue.id === "gourmet"
+                      ? "bg-[#d6a72e] text-[#17130c] hover:bg-[#e5bb4d]"
+                      : nextVenue.id === "crepe"
+                        ? "bg-pink-deep text-cream hover:bg-pink"
+                        : nextVenue.id === "bikery"
+                          ? "bg-mint-deep text-cream hover:bg-mint"
+                          : nextVenue.id === "torazo"
+                            ? "bg-amber-deep text-ink hover:bg-amber"
+                            : nextVenue.id === "cowbar"
+                              ? "bg-wood-deep text-cream hover:bg-wood"
+                              : "bg-ink text-cream hover:bg-coal"
                 }`}
               >
-                {venue === "cafe" ? (
-                  <CrepeIcon className="h-4 w-4" />
-                ) : venue === "crepe" ? (
-                  <CakeIcon className="h-4 w-4" />
-                ) : venue === "bikery" ? (
-                  <BullIcon className="h-4 w-4" />
-                ) : venue === "torazo" ? (
-                  <GlassIcon className="h-4 w-4" />
-                ) : (
-                  <CoffeeIcon className="h-4 w-4" />
-                )}
-                {venue === "cafe"
-                  ? "Ir a la carta de La Crêpe"
-                  : venue === "crepe"
-                    ? "Ir a Repostería Bikery"
-                    : venue === "bikery"
-                      ? "Ir a Restaurante El Torazo"
-                      : venue === "torazo"
-                        ? "Ir a Cowbar"
-                        : "Ir a Café Rancho Sofía"}
+                <ArrowRightIcon className="h-4 w-4" />
+                Ver la carta de {nextVenue.name}
               </button>
             </div>
           </>

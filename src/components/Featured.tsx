@@ -37,7 +37,7 @@ export function Featured() {
                 Lo que <span className="italic text-gold">todos</span> piden.
               </>
             }
-            description="Un antojo de cada local: Café, La Crêpe, Bikery, El Torazo y Cowbar."
+            description="Algunos favoritos de Rancho Sofía: café, crepas, repostería, parrilla y cocteles."
           />
           <button
             type="button"

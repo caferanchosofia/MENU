@@ -1,4 +1,4 @@
-export type VenueId = "cafe" | "crepe" | "bikery" | "torazo" | "cowbar";
+export type VenueId = "cafe" | "crepe" | "bikery" | "torazo" | "cowbar" | "country" | "gourmet";
 
 export type Variant = {
   label: string;
@@ -32,7 +32,7 @@ export type Venue = {
   shortName: string;
   tagline: string;
   description: string;
-  accent: "gold" | "pink" | "mint" | "amber" | "wood";
+  accent: "gold" | "pink" | "mint" | "amber" | "wood" | "red";
   categories: Category[];
 };
 
@@ -1516,6 +1516,341 @@ export const VENUES: Venue[] = [
       },
     ],
   },
+{
+  "id": "country",
+  "name": "Country Wings",
+  "shortName": "Country",
+  "tagline": "Alitas, combos y snacks",
+  "description": "Alitas, combos, pupusas y snacks para compartir.",
+  "accent": "red",
+  "categories": [
+    {
+      "id": "country-snacks",
+      "name": "Snacks",
+      "kicker": "Alitas & snacks",
+      "blurb": "Alitas, combos, pupusas y antojos para compartir.",
+      "image": "/country-wings-logo.png",
+      "imageAlt": "Logotipo rojo de Country Wings sobre fondo negro",
+      "items": [
+        {
+          "id": "country-snacks-1",
+          "name": "Alitas 6",
+          "price": 235
+        },
+        {
+          "id": "country-snacks-2",
+          "name": "Alitas 8",
+          "price": 310
+        },
+        {
+          "id": "country-snacks-3",
+          "name": "Alitas 12",
+          "price": 460
+        },
+        {
+          "id": "country-snacks-4",
+          "name": "Alitas 24",
+          "price": 860
+        },
+        {
+          "id": "country-snacks-5",
+          "name": "Nuggets",
+          "price": 235
+        },
+        {
+          "id": "country-snacks-6",
+          "name": "Combo 2: 6 alitas + nugget",
+          "price": 470
+        },
+        {
+          "id": "country-snacks-7",
+          "name": "Combo 1: taco + 2 pupusas",
+          "price": 200
+        },
+        {
+          "id": "country-snacks-8",
+          "name": "Combo 3: 6 pupusas",
+          "price": 350
+        },
+        {
+          "id": "country-snacks-9",
+          "name": "Combo 4: 12 alitas + 6 pupusas",
+          "price": 800
+        },
+        {
+          "id": "country-snacks-10",
+          "name": "Tacos flauta",
+          "price": 150
+        },
+        {
+          "id": "country-snacks-11",
+          "name": "Hot Dog",
+          "price": 80
+        },
+        {
+          "id": "country-snacks-12",
+          "name": "TociDog",
+          "price": 100
+        },
+        {
+          "id": "country-snacks-13",
+          "name": "ChilliDog",
+          "price": 100
+        },
+        {
+          "id": "country-snacks-14",
+          "name": "Nachos",
+          "price": 130
+        },
+        {
+          "id": "country-snacks-15",
+          "name": "Gringas orden de 2",
+          "price": 150
+        },
+        {
+          "id": "country-snacks-16",
+          "name": "Baleadas sencillas",
+          "price": 70
+        },
+        {
+          "id": "country-snacks-17",
+          "name": "Baleadas huevo",
+          "price": 90
+        },
+        {
+          "id": "country-snacks-18",
+          "name": "Baleadas chorizo",
+          "price": 95
+        },
+        {
+          "id": "country-snacks-19",
+          "name": "Anafre sencillos",
+          "price": 145
+        },
+        {
+          "id": "country-snacks-20",
+          "name": "Anafre con chorizo",
+          "price": 220
+        },
+        {
+          "id": "country-snacks-21",
+          "name": "Orden de papas",
+          "price": 100
+        },
+        {
+          "id": "country-snacks-22",
+          "name": "Salchipapa",
+          "price": 150
+        },
+        {
+          "id": "country-snacks-23",
+          "name": "Enchiladas de dos",
+          "price": 120
+        },
+        {
+          "id": "country-snacks-24",
+          "name": "Pupusa de dos",
+          "price": 120
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "gourmet",
+  "name": "El Torazo Gourmet",
+  "shortName": "Gourmet",
+  "tagline": "Cortes, mariscos y pastas",
+  "description": "Cortes, mariscos, pastas, sopas y platos para compartir.",
+  "accent": "amber",
+  "categories": [
+    {
+      "id": "gourmet-1",
+      "name": "Cortes",
+      "kicker": "Especialidades",
+      "blurb": "Cortes seleccionados a la parrilla, incluyendo nuestros tomahawks.",
+      "image": "/torazo-gourmet-logo.png",
+      "imageAlt": "Logotipo negro y dorado de El Torazo Gourmet",
+      "items": [
+        {
+          "id": "gourmet-1-1",
+          "name": "Rib - Eye",
+          "price": 780
+        },
+        {
+          "id": "gourmet-1-2",
+          "name": "T - Bone",
+          "price": 780
+        },
+        {
+          "id": "gourmet-1-3",
+          "name": "Puyaso",
+          "price": 780
+        },
+        {
+          "id": "gourmet-1-4",
+          "name": "Tomahawk res (1 libra)",
+          "price": 1500
+        },
+        {
+          "id": "gourmet-1-5",
+          "name": "Tomahawk cerdo (1 libra)",
+          "price": 550
+        },
+        {
+          "id": "gourmet-1-6",
+          "name": "Churrasco",
+          "price": 780
+        }
+      ]
+    },
+    {
+      "id": "gourmet-2",
+      "name": "Mariscos",
+      "kicker": "Del mar",
+      "blurb": "Platos preparados al estilo de El Torazo Gourmet.",
+      "image": "/torazo-gourmet-logo.png",
+      "imageAlt": "Logotipo negro y dorado de El Torazo Gourmet",
+      "items": [
+        {
+          "id": "gourmet-2-1",
+          "name": "Salmón",
+          "price": 600
+        },
+        {
+          "id": "gourmet-2-2",
+          "name": "Mar y tierra",
+          "price": 750
+        },
+        {
+          "id": "gourmet-2-3",
+          "name": "Camarón empanizado",
+          "price": 550
+        },
+        {
+          "id": "gourmet-2-4",
+          "name": "Camarón al ajillo",
+          "price": 550
+        },
+        {
+          "id": "gourmet-2-5",
+          "name": "Filete a la plancha",
+          "price": 500
+        },
+        {
+          "id": "gourmet-2-6",
+          "name": "Camarón a la plancha",
+          "price": 500
+        },
+        {
+          "id": "gourmet-2-7",
+          "name": "Filete empanizado",
+          "price": 520
+        },
+        {
+          "id": "gourmet-2-8",
+          "name": "Filete al ajillo",
+          "price": 520
+        }
+      ]
+    },
+    {
+      "id": "gourmet-3",
+      "name": "Pastas",
+      "kicker": "Pasta",
+      "blurb": "Platos preparados al estilo de El Torazo Gourmet.",
+      "image": "/torazo-gourmet-logo.png",
+      "imageAlt": "Logotipo negro y dorado de El Torazo Gourmet",
+      "items": [
+        {
+          "id": "gourmet-3-1",
+          "name": "Fettuccini con pollo",
+          "price": 540
+        },
+        {
+          "id": "gourmet-3-2",
+          "name": "Fettuccini con camarón",
+          "price": 600
+        }
+      ]
+    },
+    {
+      "id": "gourmet-4",
+      "name": "Sopas",
+      "kicker": "Calientitas",
+      "blurb": "Platos preparados al estilo de El Torazo Gourmet.",
+      "image": "/torazo-gourmet-logo.png",
+      "imageAlt": "Logotipo negro y dorado de El Torazo Gourmet",
+      "items": [
+        {
+          "id": "gourmet-4-1",
+          "name": "Marinera",
+          "price": 600
+        },
+        {
+          "id": "gourmet-4-2",
+          "name": "Sopa de camarón",
+          "price": 530
+        },
+        {
+          "id": "gourmet-4-3",
+          "name": "Sopa de caracol",
+          "price": 530
+        },
+        {
+          "id": "gourmet-4-4",
+          "name": "Sopa de pescado",
+          "price": 450
+        },
+        {
+          "id": "gourmet-4-5",
+          "name": "Sopa de jaiba",
+          "price": 450
+        }
+      ]
+    },
+    {
+      "id": "gourmet-5",
+      "name": "Parrilladas",
+      "kicker": "Para compartir",
+      "blurb": "Platos preparados al estilo de El Torazo Gourmet.",
+      "image": "/torazo-gourmet-logo.png",
+      "imageAlt": "Logotipo negro y dorado de El Torazo Gourmet",
+      "items": [
+        {
+          "id": "gourmet-5-1",
+          "name": "Hamburguesa Toraza",
+          "price": 350
+        },
+        {
+          "id": "gourmet-5-2",
+          "name": "Taco mexicano pollo (3 salsas)",
+          "price": 350
+        }
+      ]
+    },
+    {
+      "id": "gourmet-6",
+      "name": "Carnes",
+      "kicker": "Platos de carne",
+      "blurb": "Platos preparados al estilo de El Torazo Gourmet.",
+      "image": "/torazo-gourmet-logo.png",
+      "imageAlt": "Logotipo negro y dorado de El Torazo Gourmet",
+      "items": [
+        {
+          "id": "gourmet-6-1",
+          "name": "Costilla barbacoa",
+          "price": 450
+        },
+        {
+          "id": "gourmet-6-2",
+          "name": "Lomo de cerdo",
+          "price": 450
+        }
+      ]
+    }
+  ]
+}
 ];
 
 export const ALL_ITEMS: EnrichedItem[] = VENUES.flatMap((venue) =>
@@ -1567,7 +1902,7 @@ export const CONTACT = {
   instagram: "https://www.instagram.com/caferanchosofia/",
   facebook: "https://www.facebook.com/profile.php?id=100071518864255",
   tiktok: "https://www.tiktok.com/@caf.rancho.sofia",
-  publicUrl: "https://caf-rancho-sofia.vercel.app",
+  publicUrl: "https://menu-rancho-sofia.vercel.app",
   qrSrc: "/qr-rancho-sofia.png",
 };
 

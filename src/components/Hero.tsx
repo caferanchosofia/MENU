@@ -1,6 +1,6 @@
 import type { VenueId } from "../data/menu";
 import { useStore } from "../store";
-import { BikeryLogo, CowbarLogo, LaCrepeLogo, RanchoSofiaLogo, TorazoLogo } from "./Brand";
+import { BikeryLogo, CountryWingsLogo, CowbarLogo, LaCrepeLogo, RanchoSofiaLogo, TorazoGourmetLogo, TorazoLogo } from "./Brand";
 import { ArrowRightIcon, ClockIcon, MapPinIcon } from "./Icons";
 
 const LOCALES: {
@@ -51,6 +51,22 @@ const LOCALES: {
     ring: "border-wood/50 hover:border-wood",
     nameClass: "text-wood",
   },
+  {
+    id: "country",
+    name: "Country Wings",
+    line: "Alitas, combos y snacks",
+    logo: CountryWingsLogo,
+    ring: "border-[#ee242c]/45 hover:border-[#ee242c]",
+    nameClass: "text-[#ff5459]",
+  },
+  {
+    id: "gourmet",
+    name: "El Torazo Gourmet",
+    line: "Cortes, mariscos y pastas",
+    logo: TorazoGourmetLogo,
+    ring: "border-[#d9ad42]/45 hover:border-[#eac45f]",
+    nameClass: "text-[#e9c45f]",
+  },
 ];
 
 export function Hero() {
@@ -83,16 +99,15 @@ export function Hero() {
             Flores · Comayagua
           </p>
           <h1 className="mt-3 text-[clamp(2.25rem,7.2vw,5.1rem)] leading-[0.94] tracking-[-0.03em] text-cream">
-            <span className="block">Cinco locales.</span>
+            <span className="block">Siete cartas.</span>
             <span className="gold-gradient-text mt-1 block italic">Una sola casa.</span>
           </h1>
           <p className="mt-3 max-w-[34rem] text-[1.02rem] font-light leading-relaxed text-cream/70 sm:text-[1.12rem]">
-            Rancho Sofía reúne café, crepería, repostería, restaurante y bar. Elige el local
-            y mira su carta.
+            Rancho Sofía reúne café, crepería, repostería, restaurante, bar y dos nuevas cartas: Country Wings y El Torazo Gourmet. Elige una y mira su menú.
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-2 sm:gap-3 lg:mt-10 lg:grid-cols-5 lg:gap-3">
+        <div className="mt-6 grid grid-cols-2 gap-2 sm:gap-3 lg:mt-10 lg:grid-cols-4 xl:grid-cols-7 lg:gap-3">
           {LOCALES.map((local) => {
             const Logo = local.logo;
             return (
@@ -147,8 +162,10 @@ const TICKER_ITEMS = [
   "La Crêpe",
   "Repostería Bikery",
   "Restaurante El Torazo",
-  "Cinco locales, una casa",
   "Cowbar",
+  "Country Wings",
+  "El Torazo Gourmet",
+  "Siete cartas, una casa",
   "Flores · Comayagua",
 ];
 

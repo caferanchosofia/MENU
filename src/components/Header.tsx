@@ -11,6 +11,8 @@ const VENUES: { id: VenueId; label: string; color: string; bar: string }[] = [
   { id: "bikery", label: "Bikery", color: "text-mint/90 hover:text-mint", bar: "bg-mint/70" },
   { id: "torazo", label: "El Torazo", color: "text-amber/90 hover:text-amber", bar: "bg-amber/70" },
   { id: "cowbar", label: "Cowbar", color: "text-wood/90 hover:text-wood", bar: "bg-wood/70" },
+  { id: "country", label: "Country Wings", color: "text-[#ff555b]/90 hover:text-[#ff555b]", bar: "bg-[#ee242c]/70" },
+  { id: "gourmet", label: "Torazo Gourmet", color: "text-[#e9c45f]/90 hover:text-[#e9c45f]", bar: "bg-[#d9ad42]/70" },
 ];
 
 const MORE_LINKS = [
@@ -76,7 +78,7 @@ export function Header() {
             className="shrink-0"
           />
 
-          <nav className="hidden items-center gap-5 xl:flex" aria-label="Los locales">
+          <nav className="hidden items-center gap-3 xl:flex 2xl:gap-5" aria-label="Los locales">
             {VENUES.map((venue) => (
               <button
                 key={venue.id}
@@ -142,6 +144,8 @@ export function Header() {
                 { id: "bikery" as const, label: "Repostería Bikery", tone: "text-mint" },
                 { id: "torazo" as const, label: "Restaurante El Torazo", tone: "text-amber" },
                 { id: "cowbar" as const, label: "Cowbar", tone: "text-wood" },
+                { id: "country" as const, label: "Country Wings", tone: "text-[#ff555b]" },
+                { id: "gourmet" as const, label: "El Torazo Gourmet", tone: "text-[#e9c45f]" },
               ].map((venue, index) => (
                 <button
                   key={venue.id}
@@ -173,7 +177,7 @@ export function Header() {
 
             <div className="mt-auto pt-10">
               <p className="font-display text-lg italic text-cream/50">
-                Cinco locales, una misma casa.
+                Siete cartas, una misma casa.
               </p>
               <p className="mt-3 font-sans text-[10px] uppercase tracking-[0.22em] text-gold/60">
                 Flores · Comayagua, Honduras

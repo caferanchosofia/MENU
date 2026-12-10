@@ -1,18 +1,21 @@
-# Café Rancho Sofía — Carta digital
+# Carta digital — Rancho Sofía
 
-Carta de consulta de Café Rancho Sofía, La Crêpe, Repostería Bikery y Restaurante El Torazo.
+Carta web de consulta con siete menús: Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo, Cowbar, Country Wings y El Torazo Gourmet. Incluye navegación entre cartas, búsqueda, precios en lempiras y código QR. No procesa pedidos.
 
-## Cómo correrlo
+## Desarrollo
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Abre la URL que muestre Vite (por defecto `http://localhost:5173`).
+Abre la dirección local que muestre Vite.
 
-## Scripts
+## Producción
 
-- `npm run dev` — desarrollo
-- `npm run build` — genera el sitio en `dist/`
-- `npm run preview` — previsualiza el build
+```bash
+npm run build
+npm run preview
+```
+
+El build se genera en `dist/`.

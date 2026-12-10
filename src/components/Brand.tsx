@@ -5,6 +5,8 @@ export const CREPE_LOGO_URL = "https://i.ibb.co/TDTqdPSr/cafee.webp";
 export const BIKERY_LOGO_URL = "/ranchos-bikery-logo.jpg";
 export const TORAZO_LOGO_URL = "/el-torazo-logo.jpg";
 export const COWBAR_LOGO_URL = "/cowbar-logo-transparente.png";
+export const COUNTRY_WINGS_LOGO_URL = "/country-wings-logo.png";
+export const TORAZO_GOURMET_LOGO_URL = "/torazo-gourmet-logo.png";
 export const ROUND_LOGO_URL = "/rancho-sofia-logo-round.webp";
 
 export function Laurel({ className = "" }: { className?: string }) {
@@ -181,6 +183,54 @@ export function CowbarLogo({
   );
 }
 
+export function CountryWingsLogo({
+  size = 120,
+  className = "",
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`inline-block shrink-0 overflow-hidden rounded-full bg-black ring-1 ring-[#ee242c]/70 ${className}`}
+      style={{ width: size, height: size }}
+      role="img"
+      aria-label="Logotipo rojo de Country Wings"
+    >
+      <img
+        src={COUNTRY_WINGS_LOGO_URL}
+        alt=""
+        draggable={false}
+        className="h-full w-full object-cover"
+      />
+    </span>
+  );
+}
+
+export function TorazoGourmetLogo({
+  size = 120,
+  className = "",
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`inline-block shrink-0 overflow-hidden rounded-full bg-black ring-1 ring-[#d9ad42]/60 ${className}`}
+      style={{ width: size, height: size }}
+      role="img"
+      aria-label="Logotipo negro y dorado de El Torazo Gourmet"
+    >
+      <img
+        src={TORAZO_GOURMET_LOGO_URL}
+        alt=""
+        draggable={false}
+        className="h-full w-full object-cover"
+      />
+    </span>
+  );
+}
+
 export function Monogram({
   size = 52,
   className = "",
@@ -244,7 +294,7 @@ export function Wordmark({
       </span>
       <span className="flex min-w-0 flex-col leading-none">
         <span className="font-sans text-[8px] font-medium uppercase tracking-[0.28em] text-gold/85 sm:text-[8.5px]">
-          Cinco locales · Una casa
+          Siete cartas · Una casa
         </span>
         <span
           className={`mt-1.5 font-display font-medium tracking-[0.015em] text-cream ${
@@ -254,7 +304,7 @@ export function Wordmark({
           Rancho Sofía
         </span>
         <span className="mt-1.5 hidden items-center gap-1.5 font-sans text-[7.5px] uppercase tracking-[0.18em] text-cream/45 sm:flex">
-          Café · Crêpe · Bikery · Torazo · Cowbar
+          Café · Crêpe · Bikery · Torazo · Cowbar · Country · Gourmet
         </span>
       </span>
     </>

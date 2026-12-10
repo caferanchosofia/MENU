@@ -29,8 +29,8 @@ export function Footer() {
           <div>
             <Wordmark />
             <p className="mt-5 max-w-[270px] text-[12.5px] font-light leading-relaxed text-cream/45">
-              Cinco locales bajo un mismo techo: café, crepería, repostería, parrilla
-              y bar. Hechos para disfrutarse sin prisa.
+              Siete cartas bajo un mismo techo: café, crepería, repostería, parrilla,
+              bar, alitas y cocina gourmet. Hechos para disfrutarse sin prisa.
             </p>
             <SocialFollow tone="light" className="mt-6" />
           </div>
@@ -81,6 +81,24 @@ export function Footer() {
                   className="text-[12px] font-light text-wood/80 transition-colors hover:text-wood"
                 >
                   Cowbar
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => goToVenue("country")}
+                  className="text-[12px] font-light text-[#ff555b]/90 transition-colors hover:text-[#ff555b]"
+                >
+                  Country Wings
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => goToVenue("gourmet")}
+                  className="text-[12px] font-light text-[#e9c45f]/90 transition-colors hover:text-[#e9c45f]"
+                >
+                  El Torazo Gourmet
                 </button>
               </li>
             </ul>
@@ -142,7 +160,7 @@ export function Footer() {
                   Menú digital
                   <br />
                   <span className="font-sans text-[8.5px] uppercase tracking-[0.12em] text-cream/35">
-                    Café · Crêpe · Bikery · Torazo · Cowbar
+                    Café · Crêpe · Bikery · Torazo · Cowbar · Country · Gourmet
                   </span>
                 </span>
               </span>
@@ -162,7 +180,7 @@ export function Footer() {
 
         <div className="flex flex-col items-center gap-3 lg:mt-12 lg:gap-5 lg:border-t lg:border-cream/10 lg:pt-7 lg:flex-row lg:justify-between">
           <p className="order-2 text-center font-sans text-[9px] uppercase tracking-[0.14em] text-cream/30 lg:order-1 lg:text-left">
-            © {new Date().getFullYear()} Café Rancho Sofía · La Crêpe · Repostería Bikery · Restaurante El Torazo · Cowbar. Hecho con cariño en
+            © {new Date().getFullYear()} Café Rancho Sofía · La Crêpe · Repostería Bikery · El Torazo · Cowbar · Country Wings · El Torazo Gourmet. Hecho con cariño en
             Honduras.
           </p>
           <div className="order-1 flex items-center gap-4 lg:order-2">

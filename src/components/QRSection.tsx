@@ -37,15 +37,15 @@ export function QRSection() {
       ctx.textAlign = "center";
       ctx.fillStyle = "#a5864e";
       ctx.font = "600 22px Georgia, serif";
-      ctx.fillText("CINCO LOCALES  ·  UNA CASA", 540, 140);
+      ctx.fillText("SIETE CARTAS  ·  UNA CASA", 540, 140);
 
       ctx.fillStyle = "#17140f";
       ctx.font = "600 62px Georgia, serif";
       ctx.fillText("Rancho Sofía", 540, 215);
 
       ctx.fillStyle = "#a92f62";
-      ctx.font = "italic 34px Georgia, serif";
-      ctx.fillText("La Crêpe · Bikery · El Torazo · Cowbar", 540, 262);
+      ctx.font = "italic 27px Georgia, serif";
+      ctx.fillText("Café · Crêpe · Bikery · Torazo · Cowbar · Country Wings · Gourmet", 540, 262);
 
       const qrSize = 700;
       ctx.fillStyle = "#ffffff";
@@ -104,8 +104,8 @@ export function QRSection() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "Rancho Sofía · Cinco cartas",
-          text: "Café, La Crêpe, Bikery, El Torazo y Cowbar",
+          title: "Rancho Sofía · Siete cartas",
+          text: "Café, La Crêpe, Bikery, El Torazo, Cowbar, Country Wings y El Torazo Gourmet",
           url: QR_LINK,
         });
         return;
@@ -136,7 +136,7 @@ export function QRSection() {
                   <span className="gold-gradient-text italic">a un escaneo.</span>
                 </>
               }
-              description="Pon el QR en tu mesa. Quien lo escanee ve las cinco cartas de Rancho Sofía: café, crepería, repostería, restaurante y bar, con precios al día."
+              description="Pon el QR en tu mesa. Quien lo escanee ve las siete cartas de Rancho Sofía, incluidas Country Wings y El Torazo Gourmet, con precios al día."
             />
 
             <ol className="mt-9 space-y-5">
@@ -146,8 +146,8 @@ export function QRSection() {
                   text: "No hace falta descargar nada. El QR abre la carta digital en el navegador.",
                 },
                 {
-                  title: "Explora las cinco cartas",
-                  text: "Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo y Cowbar. Cinco locales, una casa.",
+                  title: "Explora las siete cartas",
+                  text: "Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo, Cowbar, Country Wings y El Torazo Gourmet. Siete cartas, una casa.",
                 },
                 {
                   title: "Pide en el local",
@@ -203,7 +203,7 @@ export function QRSection() {
               <div className="flex flex-col items-center text-center">
                 <img src="/menu-logo-redondo.png" alt="Logo de Rancho Sofía Menú" className="h-[100px] w-[100px] rounded-full object-cover" />
                 <p className="mt-2.5 font-sans text-[8.5px] font-medium uppercase tracking-[0.22em] text-ink/45">
-                  Café · La Crêpe · Bikery · El Torazo · Cowbar
+                  Café · La Crêpe · Bikery · El Torazo · Cowbar · Country Wings · Gourmet
                 </p>
                 <p className="mt-1.5 font-script text-[22px] leading-none text-gold-deep">
                   Rancho Sofía
@@ -214,7 +214,7 @@ export function QRSection() {
                 <div className="relative mx-auto grid w-full place-items-center rounded-2xl border border-ink/10 bg-white p-3">
                   <img
                     src={QR_SRC}
-                    alt="Código QR de las cinco cartas de Rancho Sofía"
+                    alt="Código QR de las siete cartas de Rancho Sofía"
                     width={214}
                     height={214}
                     className="h-auto w-full max-w-[214px]"
