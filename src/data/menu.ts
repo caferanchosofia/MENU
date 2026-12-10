@@ -968,13 +968,13 @@ export const VENUES: Venue[] = [
             id: "tz-camaron-empanizado",
             name: "Camarón empanizado",
             description: "Tajadas, arroz y ensalada.",
-            price: 380,
+            price: 400,
           },
           {
             id: "tz-camaron-ajillo",
             name: "Camarón al ajillo",
             description: "Papas, arroz y ensalada.",
-            price: 450,
+            price: 400,
           },
           {
             id: "tz-picadero",
@@ -995,7 +995,7 @@ export const VENUES: Venue[] = [
             name: "Hamburguesa Toraza",
             description: "¼ de carne Angus, queso, bacon, vegetales y papas fritas.",
             price: 350,
-            tag: "Toraza",
+            tag: "Favorito",
           },
           {
             id: "tz-filete-ajillo",
@@ -1044,20 +1044,20 @@ export const VENUES: Venue[] = [
             name: "Torta mexicana",
             description:
               "Frijoles, mayonesa, queso mozzarella, cebolla, tomate, mantequilla, lechuga y res o pollo.",
-            price: 220,
+            price: 240,
           },
           {
             id: "tz-torta-cubana",
             name: "Torta cubana",
             description: "Frijoles, queso mozzarella, huevos y chorizo.",
-            price: 240,
+            price: 260,
           },
           {
             id: "tz-burrito",
             name: "Burrito de res o pollo",
             description:
               "Frijoles, arroz, queso mozzarella, lechuga, tomate, mantequilla y cebolla.",
-            price: 220,
+            price: 240,
           },
           {
             id: "tz-tacos-flauta",
@@ -1692,11 +1692,6 @@ export const VENUES: Venue[] = [
           "name": "Tomahawk cerdo (1 libra)",
           "price": 550
         },
-        {
-          "id": "gourmet-1-6",
-          "name": "Churrasco",
-          "price": 780
-        }
       ]
     },
     {
@@ -1719,33 +1714,23 @@ export const VENUES: Venue[] = [
         },
         {
           "id": "gourmet-2-3",
-          "name": "Camarón empanizado",
-          "price": 550
-        },
-        {
-          "id": "gourmet-2-4",
-          "name": "Camarón al ajillo",
-          "price": 550
-        },
-        {
-          "id": "gourmet-2-5",
           "name": "Filete a la plancha",
           "price": 500
         },
         {
-          "id": "gourmet-2-6",
+          "id": "gourmet-2-4",
           "name": "Camarón a la plancha",
           "price": 500
         },
         {
-          "id": "gourmet-2-7",
+          "id": "gourmet-2-5",
           "name": "Filete empanizado",
-          "price": 520
+          "price": 380
         },
         {
-          "id": "gourmet-2-8",
+          "id": "gourmet-2-6",
           "name": "Filete al ajillo",
-          "price": 520
+          "price": 380
         }
       ]
     },
@@ -1812,11 +1797,6 @@ export const VENUES: Venue[] = [
       "image": "/torazo-gourmet-logo.png",
       "imageAlt": "Logotipo negro y dorado de El Torazo Gourmet",
       "items": [
-        {
-          "id": "gourmet-5-1",
-          "name": "Hamburguesa Toraza",
-          "price": 350
-        },
         {
           "id": "gourmet-5-2",
           "name": "Taco mexicano pollo (3 salsas)",
