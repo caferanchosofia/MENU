@@ -852,7 +852,7 @@ export const VENUES: Venue[] = [
           {
             id: "tz-anafres",
             name: "Anafres sencillos",
-            description: "Frijoles, quesillo, chips y encurtido.",
+            description: "Frijoles, quesillo y chips.",
             variants: [
               { label: "Sencillo", price: 145 },
               { label: "Familiar", price: 280 },
@@ -861,7 +861,7 @@ export const VENUES: Venue[] = [
           {
             id: "tz-anafres-chorizo",
             name: "Anafres con chorizo",
-            description: "Frijoles, quesillo, chips, encurtido y chorizo.",
+            description: "Frijoles, quesillo, chips y chorizo.",
             variants: [
               { label: "Sencillo", price: 220 },
               { label: "Familiar", price: 420 },
@@ -871,7 +871,7 @@ export const VENUES: Venue[] = [
             id: "tz-nachos",
             name: "Nachos sencillos",
             description: "Chips, chile, queso cheddar y jalapeño.",
-            price: 150,
+            price: 200,
           },
         ],
       },
@@ -1596,11 +1596,6 @@ export const VENUES: Venue[] = [
           "id": "country-snacks-13",
           "name": "ChilliDog",
           "price": 100
-        },
-        {
-          "id": "country-snacks-14",
-          "name": "Nachos",
-          "price": 130
         },
         {
           "id": "country-snacks-15",

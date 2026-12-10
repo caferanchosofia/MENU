@@ -4,6 +4,7 @@ import {
   VENUES,
   itemPriceLabel,
   priceLabel,
+  type Venue,
   type VenueId,
 } from "../data/menu";
 import { useStore } from "../store";
@@ -26,6 +27,48 @@ function normalize(value: string): string {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
+}
+
+function categoryTabClasses(
+  accent: Venue["accent"],
+  isCountry: boolean,
+  active: boolean,
+): string {
+  if (active) {
+    if (isCountry || accent === "red") {
+      return "border-[#ee242c] bg-[#e21d26] text-white shadow-md ring-2 ring-[#ee242c]/30";
+    }
+    if (accent === "pink") {
+      return "border-pink-deep bg-pink-deep text-white shadow-md ring-2 ring-pink/30";
+    }
+    if (accent === "mint") {
+      return "border-mint-deep bg-mint-deep text-white shadow-md ring-2 ring-mint/35";
+    }
+    if (accent === "amber") {
+      return "border-[#d6a72e] bg-[#d6a72e] text-[#17130c] shadow-md ring-2 ring-[#d6a72e]/40";
+    }
+    if (accent === "wood") {
+      return "border-wood-deep bg-wood-deep text-white shadow-md ring-2 ring-wood/35";
+    }
+    return "border-gold-deep bg-gold-deep text-white shadow-md ring-2 ring-gold/35";
+  }
+
+  if (isCountry || accent === "red") {
+    return "border-cream/15 bg-[#121212] text-cream/70 hover:border-[#ee242c]/70 hover:bg-[#1b1b1b] hover:text-white";
+  }
+  if (accent === "pink") {
+    return "border-pink/25 bg-cream-2 text-ink/70 hover:border-pink-deep/60 hover:bg-white hover:text-ink";
+  }
+  if (accent === "mint") {
+    return "border-mint/30 bg-cream-2 text-ink/70 hover:border-mint-deep/60 hover:bg-white hover:text-ink";
+  }
+  if (accent === "amber") {
+    return "border-[#d6a72e]/35 bg-[#fffdf7] text-ink/75 hover:border-[#d6a72e]/75 hover:bg-white hover:text-ink";
+  }
+  if (accent === "wood") {
+    return "border-wood/30 bg-cream-2 text-ink/70 hover:border-wood-deep/60 hover:bg-white hover:text-ink";
+  }
+  return "border-gold/30 bg-cream-2 text-ink/70 hover:border-gold-deep/65 hover:bg-white hover:text-ink";
 }
 
 function Tag({
@@ -351,7 +394,7 @@ export function Menu() {
         ) : (
           <>
             <div className={`sticky top-[96px] z-30 -mx-5 mt-8 border-y backdrop-blur-md sm:-mx-6 lg:top-[112px] lg:-mx-10 ${isCountry ? "border-cream/10 bg-[#080808]/95" : "border-ink/10 bg-cream/95"}`}>
-              <div className="no-scrollbar flex items-center gap-1 overflow-x-auto px-5 sm:px-6 lg:px-10">
+              <div className="no-scrollbar flex items-center gap-2 overflow-x-auto px-5 py-2.5 sm:px-6 lg:px-10">
                 {activeVenue.categories.map((category) => {
                   const active = category.id === activeCategory.id;
                   return (
@@ -359,30 +402,10 @@ export function Menu() {
                       key={category.id}
                       type="button"
                       onClick={() => setActiveCategoryId(category.id)}
-                      className={`relative shrink-0 whitespace-nowrap px-3.5 py-3.5 font-sans text-[13px] font-medium tracking-[0.04em] transition-colors ${
-                        active
-                          ? isCountry ? "text-cream" : "text-ink"
-                          : isCountry ? "text-cream/50 hover:text-cream/80" : "text-ink/45 hover:text-ink/80"
-                      }`}
+                      aria-pressed={active}
+                      className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 font-sans text-[13px] font-semibold tracking-[0.03em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${categoryTabClasses(accent, isCountry, active)}`}
                     >
                       {category.name}
-                      <span
-                        className={`absolute inset-x-2 -bottom-px h-[3px] rounded-full transition-all ${
-                          active
-                            ? accent === "pink"
-                              ? "bg-pink-deep"
-                              : accent === "mint"
-                                ? "bg-mint-deep"
-                                : accent === "amber"
-                                  ? "bg-amber-deep"
-                                  : accent === "wood"
-                                    ? "bg-wood-deep"
-                                    : accent === "red"
-                                      ? "bg-[#ee242c]"
-                                      : "bg-gold-deep"
-                            : "bg-transparent"
-                        }`}
-                      />
                     </button>
                   );
                 })}
