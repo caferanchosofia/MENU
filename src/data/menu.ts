@@ -1877,7 +1877,7 @@ export const CONTACT = {
   instagram: "https://www.instagram.com/caferanchosofia/",
   facebook: "https://www.facebook.com/profile.php?id=100071518864255",
   tiktok: "https://www.tiktok.com/@caf.rancho.sofia",
-  publicUrl: "https://menu-rancho-sofia.vercel.app",
+  publicUrl: "https://menu.caferanchosofia.workers.dev/",
   qrSrc: "/qr-rancho-sofia.png",
 };
 
