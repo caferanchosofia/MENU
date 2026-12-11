@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { scrollToPrices } from "../utils/navigation";
 import {
   ALL_ITEMS,
   VENUES,
@@ -136,7 +137,12 @@ export function Menu() {
   const switchVenue = (id: VenueId) => {
     setVenue(id);
     setQuery("");
-    document.getElementById("carta")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToPrices();
+  };
+
+  const switchCategory = (id: string) => {
+    setActiveCategoryId(id);
+    scrollToPrices();
   };
 
   return (
@@ -401,7 +407,7 @@ export function Menu() {
                     <button
                       key={category.id}
                       type="button"
-                      onClick={() => setActiveCategoryId(category.id)}
+                      onClick={() => switchCategory(category.id)}
                       aria-pressed={active}
                       className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 font-sans text-[13px] font-semibold tracking-[0.03em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${categoryTabClasses(accent, isCountry, active)}`}
                     >
@@ -476,7 +482,7 @@ export function Menu() {
                 </div>
               </aside>
 
-              <div className="order-1 lg:order-2">
+              <div id="precios" className="order-1 scroll-mt-[168px] lg:order-2 lg:scroll-mt-[184px]">
                 <div className={`flex flex-wrap items-end justify-between gap-4 border-b pb-3 ${isCountry ? "border-cream/15" : "border-ink/10"}`}>
                   <div>
                     <p className={`font-sans text-[12px] ${isCountry ? "text-cream/50" : "text-ink/45"}`}>{activeCategory.kicker}</p>
@@ -535,7 +541,7 @@ export function Menu() {
                       <button
                         key={category.id}
                         type="button"
-                        onClick={() => setActiveCategoryId(category.id)}
+                        onClick={() => switchCategory(category.id)}
                         className={`group flex items-center gap-3 rounded-2xl border p-2.5 text-left transition-colors ${isCountry ? "border-cream/12 bg-[#131313] hover:border-cream/30 hover:bg-[#1b1b1b]" : "border-ink/12 bg-cream-2 hover:border-ink/30 hover:bg-white"}`}
                       >
                         <img

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useStore } from "../store";
+import { scrollToPrices } from "../utils/navigation";
 import type { VenueId } from "../data/menu";
 import { Wordmark } from "./Brand";
 import { SocialFollow } from "./SocialFollow";
@@ -59,7 +60,7 @@ export function Header() {
   const goToVenue = (id: VenueId) => {
     setVenue(id);
     setMobileOpen(false);
-    window.setTimeout(() => goTo("carta"), 60);
+    scrollToPrices();
   };
 
   return (

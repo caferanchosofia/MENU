@@ -1,4 +1,5 @@
 import { useStore } from "../store";
+import { scrollToPrices } from "../utils/navigation";
 import type { VenueId } from "../data/menu";
 import { BikeIcon, BullIcon, CakeIcon, CheckIcon, CoffeeIcon, CrepeIcon, GlassIcon, SparkleIcon } from "./Icons";
 
@@ -17,9 +18,7 @@ export function MobileBar() {
 
   const go = (id: VenueId) => {
     setVenue(id);
-    window.setTimeout(() => {
-      document.getElementById("carta")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 50);
+    scrollToPrices();
   };
 
   return (
