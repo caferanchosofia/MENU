@@ -302,6 +302,62 @@
   }
 }
 
+@keyframes promoOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes promoCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes promoOverlayOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes promoCardOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+.coffee-promo-overlay {
+  animation: promoOverlayIn 0.28s ease-out both;
+}
+
+.coffee-promo-overlay.is-leaving {
+  animation: promoOverlayOut 0.22s ease-in both;
+}
+
+.coffee-promo-card {
+  animation: promoCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.coffee-promo-card.is-leaving {
+  animation: promoCardOut 0.22s ease-in both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

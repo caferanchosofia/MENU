@@ -10,6 +10,7 @@ import { Story, Visit } from "./components/Sections";
 import { Faq } from "./components/Faq";
 import { Footer } from "./components/Footer";
 import { MobileBar, Toast } from "./components/Chrome";
+import { CoffeePromo } from "./components/CoffeePromo";
 
 function ExtraInformation() {
   const details = useRef<HTMLDetailsElement>(null);
@@ -88,6 +89,7 @@ export default function App() {
         <Footer />
         <MobileBar />
         <Toast />
+        <CoffeePromo />
       </div>
     </StoreProvider>
   );
