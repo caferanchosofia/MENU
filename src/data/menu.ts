@@ -949,7 +949,7 @@ export const VENUES: Venue[] = [
           {
             id: "tz-churrasco",
             name: "Churrasco",
-            description: "Ensalada verde, chimichurri y papas.",
+            description: "Ensalada verde, chimichurri y arroz.",
             price: 360,
           },
           {
