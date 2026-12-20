@@ -10,6 +10,7 @@ import {
 } from "../data/menu";
 import { useStore } from "../store";
 import { SectionTitle, Ornament } from "./Brand";
+import { ActivitiesRibbon } from "./Activities";
 import {
   ArrowRightIcon,
   BikeIcon,
@@ -188,6 +189,8 @@ export function Menu() {
         <div className={`absolute -left-40 top-20 h-[500px] w-[500px] rounded-full ${isCountry ? "bg-[radial-gradient(circle,rgba(238,36,44,0.13),transparent_68%)]" : "bg-[radial-gradient(circle,rgba(201,169,110,0.18),transparent_68%)]"}`} />
         <div className={`absolute -right-52 top-[42%] h-[560px] w-[560px] rounded-full ${isCountry ? "bg-[radial-gradient(circle,rgba(238,36,44,0.08),transparent_68%)]" : "bg-[radial-gradient(circle,rgba(236,111,166,0.14),transparent_68%)]"}`} />
       </div>
+
+      <ActivitiesRibbon />
 
       <div className="relative mx-auto max-w-[1360px] px-5 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -433,7 +436,7 @@ export function Menu() {
           </div>
         ) : (
           <>
-            <div className={`sticky top-[96px] z-30 -mx-5 mt-8 border-y backdrop-blur-md sm:-mx-6 lg:top-[112px] lg:-mx-10 ${isCountry ? "border-cream/10 bg-[#080808]/95" : "border-ink/10 bg-cream/95"}`}>
+            <div className={`sticky top-[152px] z-30 -mx-5 mt-8 border-y backdrop-blur-md sm:-mx-6 lg:top-[172px] lg:-mx-10 ${isCountry ? "border-cream/10 bg-[#080808]/95" : "border-ink/10 bg-cream/95"}`}>
               <div className="no-scrollbar flex items-center gap-2 overflow-x-auto px-5 py-2.5 sm:px-6 lg:px-10">
                 {activeVenue.categories.map((category) => {
                   const active = category.id === activeCategory.id;
@@ -454,7 +457,7 @@ export function Menu() {
 
             <div key={`${activeVenue.id}-${activeCategory.id}`} className="mt-6 grid animate-fade-up gap-6 lg:mt-9 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
               <aside className="hidden lg:block">
-                <div className="lg:sticky lg:top-[124px]">
+                <div className="lg:sticky lg:top-[252px]">
                   <div className="relative overflow-hidden rounded-[26px] bg-ink">
                     <img
                       src={activeCategory.image}
@@ -516,7 +519,7 @@ export function Menu() {
                 </div>
               </aside>
 
-              <div id="precios" className="order-1 scroll-mt-[168px] lg:order-2 lg:scroll-mt-[184px]">
+              <div id="precios" className="order-1 scroll-mt-[224px] lg:order-2 lg:scroll-mt-[244px]">
                 <div className={`flex flex-wrap items-end justify-between gap-4 border-b pb-3 ${isCountry ? "border-cream/15" : "border-ink/10"}`}>
                   <div>
                     <p className={`font-sans text-[12px] ${isCountry ? "text-cream/50" : "text-ink/45"}`}>{activeCategory.kicker}</p>

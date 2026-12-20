@@ -342,19 +342,19 @@
   }
 }
 
-.daily-promo-overlay {
+.atv-promo-overlay {
   animation: promoOverlayIn 0.28s ease-out both;
 }
 
-.daily-promo-overlay.is-leaving {
+.atv-promo-overlay.is-leaving {
   animation: promoOverlayOut 0.22s ease-in both;
 }
 
-.daily-promo-card {
+.atv-promo-card {
   animation: promoCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.daily-promo-card.is-leaving {
+.atv-promo-card.is-leaving {
   animation: promoCardOut 0.22s ease-in both;
 }
 
