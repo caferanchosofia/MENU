@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { scrollToPrices } from "../utils/navigation";
 import {
   ALL_ITEMS,
@@ -107,13 +107,47 @@ export function Menu() {
     VENUES.find((entry) => entry.id === venue)!.categories[0].id,
   );
   const [query, setQuery] = useState("");
+  const pendingCategoryId = useRef<string | null>(null);
 
   useEffect(() => {
     const selected = VENUES.find((entry) => entry.id === venue);
     if (selected) {
-      setActiveCategoryId(selected.categories[0].id);
+      const pendingCategory = selected.categories.find(
+        (category) => category.id === pendingCategoryId.current,
+      );
+      setActiveCategoryId(pendingCategory?.id ?? selected.categories[0].id);
+      pendingCategoryId.current = null;
     }
   }, [venue]);
+
+  useEffect(() => {
+    const selectMenu = (event: Event) => {
+      const detail = (event as CustomEvent<{ venueId?: VenueId; categoryId?: string }>).detail;
+      if (!detail?.venueId) return;
+
+      const selected = VENUES.find((entry) => entry.id === detail.venueId);
+      if (!selected) return;
+
+      const categoryId = selected.categories.find(
+        (category) => category.id === detail.categoryId,
+      )?.id ?? selected.categories[0].id;
+      setQuery("");
+
+      if (detail.venueId === venue) {
+        pendingCategoryId.current = null;
+        setActiveCategoryId(categoryId);
+        window.setTimeout(scrollToPrices, 60);
+        return;
+      }
+
+      pendingCategoryId.current = categoryId;
+      setVenue(detail.venueId);
+      window.setTimeout(scrollToPrices, 130);
+    };
+
+    window.addEventListener("rancho:select-menu", selectMenu);
+    return () => window.removeEventListener("rancho:select-menu", selectMenu);
+  }, [setVenue, venue]);
 
   const activeCategory =
     activeVenue.categories.find((category) => category.id === activeCategoryId) ??

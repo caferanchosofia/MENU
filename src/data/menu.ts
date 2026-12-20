@@ -955,25 +955,25 @@ export const VENUES: Venue[] = [
           {
             id: "tz-pescado-med",
             name: "Pescado (mediano)",
-            description: "Tajadas de plátano verde, chismol y ensalada.",
+            description: "Tajadas, ensalada verde y encurtido.",
             price: 360,
           },
           {
             id: "tz-pescado-grande",
             name: "Pescado (grande)",
-            description: "Tajadas de plátano verde, chismol y ensalada.",
+            description: "Tajadas, ensalada verde y encurtido.",
             price: 400,
           },
           {
             id: "tz-camaron-empanizado",
             name: "Camarón empanizado",
-            description: "Tajadas, arroz y ensalada.",
+            description: "Arroz y ensalada verde.",
             price: 400,
           },
           {
             id: "tz-camaron-ajillo",
             name: "Camarón al ajillo",
-            description: "Papas, arroz y ensalada.",
+            description: "Arroz y ensalada verde.",
             price: 400,
           },
           {
@@ -1000,15 +1000,13 @@ export const VENUES: Venue[] = [
           {
             id: "tz-filete-ajillo",
             name: "Filete de pescado al ajillo",
-            description:
-              "Arroz, ensalada de lechuga con chismol, papas, encurtido y aderezo.",
+            description: "Arroz y ensalada verde.",
             price: 380,
           },
           {
             id: "tz-filete-empanizado",
             name: "Filete de pescado empanizado",
-            description:
-              "Arroz, ensalada de lechuga con chismol, tajadas, encurtido y aderezo.",
+            description: "Arroz y ensalada verde.",
             price: 450,
           },
         ],
@@ -1725,11 +1723,13 @@ export const VENUES: Venue[] = [
         {
           "id": "gourmet-2-5",
           "name": "Filete empanizado",
+          "description": "Arroz y ensalada verde.",
           "price": 380
         },
         {
           "id": "gourmet-2-6",
           "name": "Filete al ajillo",
+          "description": "Arroz y ensalada verde.",
           "price": 380
         }
       ]
