@@ -342,20 +342,92 @@
   }
 }
 
-.atv-promo-overlay {
+.daily-dish-overlay {
   animation: promoOverlayIn 0.28s ease-out both;
 }
 
-.atv-promo-overlay.is-leaving {
+.daily-dish-overlay.is-leaving {
   animation: promoOverlayOut 0.22s ease-in both;
 }
 
-.atv-promo-card {
+.daily-dish-card {
   animation: promoCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.atv-promo-card.is-leaving {
+.daily-dish-card.is-leaving {
   animation: promoCardOut 0.22s ease-in both;
+}
+
+/* ===== Christmas decorations ===== */
+.christmas-snow,
+.christmas-lights {
+  pointer-events: none;
+}
+
+.christmas-flake {
+  position: absolute;
+  top: 0;
+  will-change: transform;
+  animation: snow-fall var(--fall, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.christmas-flake > span {
+  display: block;
+  animation: snow-sway var(--swayDur, 5s) ease-in-out infinite;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translateY(-12vh);
+  }
+  to {
+    transform: translateY(112vh);
+  }
+}
+
+@keyframes snow-sway {
+  0% {
+    transform: translateX(calc(-1 * var(--sway, 14px)));
+  }
+  50% {
+    transform: translateX(var(--sway, 14px));
+  }
+  100% {
+    transform: translateX(calc(-1 * var(--sway, 14px)));
+  }
+}
+
+.christmas-bulb {
+  animation: light-twinkle var(--tw, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.christmas-garland {
+  transform-origin: top center;
+  animation: light-swing 9s ease-in-out infinite;
+}
+
+@keyframes light-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+  50% {
+    opacity: 0.55;
+    filter: drop-shadow(0 0 1px currentColor);
+  }
+}
+
+@keyframes light-swing {
+  0%,
+  100% {
+    transform: rotate(-0.6deg);
+  }
+  50% {
+    transform: rotate(0.6deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
