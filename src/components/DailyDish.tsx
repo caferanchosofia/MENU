@@ -64,7 +64,7 @@ export function DailyDish() {
       onClick={close}
     >
       <div
-        className={`daily-dish-card w-full max-w-sm overflow-hidden rounded-3xl border border-gold/30 bg-cream-2 text-ink shadow-[0_24px_80px_rgba(0,0,0,0.55)] ${
+        className={`daily-dish-card w-full max-w-md overflow-hidden rounded-3xl border border-gold/30 bg-cream-2 text-ink shadow-[0_24px_80px_rgba(0,0,0,0.55)] ${
           leaving ? "is-leaving" : ""
         }`}
         onClick={(event) => event.stopPropagation()}
@@ -73,12 +73,12 @@ export function DailyDish() {
           <img
             src="/tacos-mexicanos.jpg"
             alt="Tacos mexicanos"
-            className="h-56 w-full object-cover object-center sm:h-64"
+            className="h-72 w-full object-cover object-center sm:h-80"
             loading="eager"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
-          <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ink shadow">
-            Promoción
+          <span className="absolute left-4 top-4 rounded-full bg-gold px-4 py-1.5 font-sans text-[16px] font-semibold uppercase tracking-[0.12em] text-ink shadow">
+            Plato del día
           </span>
           <button
             type="button"
@@ -96,7 +96,7 @@ export function DailyDish() {
             Tacos Mexicanos
           </h2>
           <p className="mt-2 font-sans text-[14px] leading-relaxed text-ink/70">
-            Nuestra promoción de hoy: tacos mexicanos.
+            Plato del día de hoy: tacos mexicanos.
           </p>
 
           <button
