@@ -1724,13 +1724,13 @@ export const VENUES: Venue[] = [
           "id": "gourmet-2-5",
           "name": "Filete empanizado",
           "description": "Arroz y ensalada verde.",
-          "price": 380
+          "price": 550
         },
         {
           "id": "gourmet-2-6",
           "name": "Filete al ajillo",
           "description": "Arroz y ensalada verde.",
-          "price": 380
+          "price": 550
         }
       ]
     },

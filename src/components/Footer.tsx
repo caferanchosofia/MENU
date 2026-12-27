@@ -1,4 +1,5 @@
 import { CONTACT, type VenueId } from "../data/menu";
+import { scrollToPrices } from "../utils/navigation";
 import { useStore } from "../store";
 import { Ornament, Wordmark } from "./Brand";
 import { SocialFollow } from "./SocialFollow";
@@ -17,7 +18,7 @@ export function Footer() {
 
   const goToVenue = (id: VenueId) => {
     setVenue(id);
-    window.setTimeout(() => goTo("carta"), 50);
+    scrollToPrices();
   };
 
   return (
@@ -125,7 +126,7 @@ export function Footer() {
               <li>
                 <button
                   type="button"
-                  onClick={() => goTo("carta")}
+                  onClick={scrollToPrices}
                   className="text-[12px] font-light text-cream/50 transition-colors hover:text-gold"
                 >
                   Ver la carta

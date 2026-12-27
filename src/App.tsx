@@ -71,10 +71,10 @@ export default function App() {
     <StoreProvider>
       <div className="min-h-screen bg-ink pb-[calc(64px+env(safe-area-inset-bottom))] xl:pb-0">
         <a
-          href="#carta"
+          href="#precios"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-gold focus:px-5 focus:py-3 focus:font-sans focus:text-sm focus:text-ink"
         >
-          Saltar a las cartas
+          Saltar a los precios de las cartas
         </a>
         <Header />
         <main>

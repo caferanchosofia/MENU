@@ -71,8 +71,8 @@ export function DailyDish() {
       >
         <div className="relative">
           <img
-            src="/tacos-mexicanos.jpg"
-            alt="Tacos mexicanos"
+            src="/alitas-barbacoa.jpg"
+            alt="Alitas barbacoa"
             className="h-72 w-full object-cover object-center sm:h-80"
             loading="eager"
           />
@@ -93,10 +93,10 @@ export function DailyDish() {
         <div className="px-6 pb-6 pt-5 text-center">
           <p className="font-script text-[1.6rem] leading-none text-wood-deep">Rancho Sofía</p>
           <h2 id="daily-dish-title" className="mt-1 font-display text-[1.9rem] leading-tight">
-            Tacos Mexicanos
+            Alitas Barbacoa
           </h2>
           <p className="mt-2 font-sans text-[14px] leading-relaxed text-ink/70">
-            Plato del día de hoy: tacos mexicanos.
+            Plato del día de hoy: alitas barbacoa.
           </p>
 
           <button

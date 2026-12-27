@@ -1,4 +1,5 @@
 import { CONTACT, IMG } from "../data/menu";
+import { scrollToPrices } from "../utils/navigation";
 import { BikeryLogo, CountryWingsLogo, CowbarLogo, LaCrepeLogo, Ornament, RanchoSofiaLogo, SectionTitle, TorazoGourmetLogo, TorazoLogo } from "./Brand";
 import { SocialFollow } from "./SocialFollow";
 import {
@@ -252,7 +253,7 @@ export function Story() {
 
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <a
-                href="#carta"
+                href="#precios"
                 className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 font-sans text-[9.5px] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:bg-gold-light"
               >
                 Ver las siete cartas
@@ -355,12 +356,7 @@ export function Visit() {
               </a>
               <button
                 type="button"
-                onClick={() =>
-                  document.getElementById("carta")?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  })
-                }
+                onClick={scrollToPrices}
                 className="inline-flex items-center gap-2 rounded-full border border-cream/20 px-5 py-3.5 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-cream/80 transition-colors hover:border-gold/60 hover:text-gold"
               >
                 Ver la carta

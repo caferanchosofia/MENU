@@ -1,4 +1,5 @@
 import { FEATURED_IDS, FEATURED_IMAGES, getItem, priceLabel } from "../data/menu";
+import { scrollToPrices } from "../utils/navigation";
 import { useStore } from "../store";
 import { SectionTitle } from "./Brand";
 import { ArrowRightIcon } from "./Icons";
@@ -9,9 +10,7 @@ export function Featured() {
 
   const openItem = (venueId: typeof favorites[number]["venueId"]) => {
     setVenue(venueId);
-    window.setTimeout(() => {
-      document.getElementById("carta")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 50);
+    scrollToPrices();
   };
 
   return (
@@ -41,9 +40,7 @@ export function Featured() {
           />
           <button
             type="button"
-            onClick={() =>
-              document.getElementById("carta")?.scrollIntoView({ behavior: "smooth" })
-            }
+            onClick={scrollToPrices}
             className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full border border-cream/20 px-5 py-3 font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-cream/80 transition-colors hover:border-gold/70 hover:text-gold md:self-auto"
           >
             Ver la carta completa

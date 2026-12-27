@@ -1,4 +1,5 @@
 import type { VenueId } from "../data/menu";
+import { scrollToPrices } from "../utils/navigation";
 import { useStore } from "../store";
 import { BikeryLogo, CountryWingsLogo, CowbarLogo, LaCrepeLogo, RanchoSofiaLogo, TorazoGourmetLogo, TorazoLogo } from "./Brand";
 import { ArrowRightIcon, ClockIcon, MapPinIcon } from "./Icons";
@@ -74,9 +75,7 @@ export function Hero() {
 
   const goToVenue = (id: VenueId) => {
     setVenue(id);
-    window.setTimeout(() => {
-      document.getElementById("carta")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 50);
+    scrollToPrices();
   };
 
   return (

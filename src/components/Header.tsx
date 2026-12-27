@@ -105,7 +105,7 @@ export function Header() {
 
             <button
               type="button"
-              onClick={() => goTo("carta")}
+              onClick={scrollToPrices}
               className="hidden items-center gap-2 rounded-full bg-gold px-5 py-2.5 font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ink transition-all hover:bg-gold-light active:scale-[0.98] md:inline-flex"
             >
               Ver las cartas
