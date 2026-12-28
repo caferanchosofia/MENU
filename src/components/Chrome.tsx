@@ -1,13 +1,14 @@
 import { useStore } from "../store";
 import { scrollToPrices } from "../utils/navigation";
 import type { VenueId } from "../data/menu";
-import { BikeIcon, BullIcon, CakeIcon, CheckIcon, CoffeeIcon, CrepeIcon, GlassIcon, SparkleIcon } from "./Icons";
+import { BikeIcon, BullIcon, CakeIcon, CheckIcon, CoffeeIcon, CrepeIcon, GlassIcon, PizzaIcon, SparkleIcon } from "./Icons";
 
 const BAR: { id: VenueId; label: string; icon: typeof CoffeeIcon; active: string }[] = [
   { id: "cafe", label: "Café", icon: CoffeeIcon, active: "text-gold" },
   { id: "crepe", label: "Crêpe", icon: CrepeIcon, active: "text-pink" },
   { id: "bikery", label: "Bikery", icon: BikeIcon, active: "text-mint" },
   { id: "torazo", label: "Torazo", icon: BullIcon, active: "text-amber" },
+  { id: "pizza", label: "Pizza", icon: PizzaIcon, active: "text-[#f6c453]" },
   { id: "cowbar", label: "Cowbar", icon: GlassIcon, active: "text-wood" },
   { id: "country", label: "Country", icon: CakeIcon, active: "text-[#ff555b]" },
   { id: "gourmet", label: "Gourmet", icon: SparkleIcon, active: "text-[#e9c45f]" },
@@ -26,7 +27,7 @@ export function MobileBar() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/20 bg-[#12100e] pb-[env(safe-area-inset-bottom)] xl:hidden"
       aria-label="Las cartas"
     >
-      <div className="grid h-[64px] grid-cols-7">
+      <div className="grid h-[64px] grid-cols-8">
         {BAR.map((item) => {
           const Icon = item.icon;
           const on = venue === item.id;

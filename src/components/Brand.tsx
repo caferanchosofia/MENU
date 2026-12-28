@@ -7,6 +7,7 @@ export const TORAZO_LOGO_URL = "/el-torazo-logo.jpg";
 export const COWBAR_LOGO_URL = "/cowbar-logo-transparente.png";
 export const COUNTRY_WINGS_LOGO_URL = "/country-wings-logo.png";
 export const TORAZO_GOURMET_LOGO_URL = "/torazo-gourmet-logo.png";
+export const PIZZA_RANCH_LOGO_URL = "/pizza-ranch-logo.png";
 export const ROUND_LOGO_URL = "/rancho-sofia-logo-round.webp";
 
 export function Laurel({ className = "" }: { className?: string }) {
@@ -169,7 +170,7 @@ export function CowbarLogo({
   return (
     <span
       className={`inline-grid shrink-0 place-items-center overflow-hidden rounded-none bg-transparent ${className}`}
-      style={{ width: size, height: size }}
+      style={{ width: size * 2.2, height: size }}
       role="img"
       aria-label="Logotipo de Cowbar, bar de Rancho Sofía"
     >
@@ -226,6 +227,30 @@ export function TorazoGourmetLogo({
         alt=""
         draggable={false}
         className="h-full w-full object-cover"
+      />
+    </span>
+  );
+}
+
+export function PizzaRanchLogo({
+  size = 120,
+  className = "",
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`inline-block shrink-0 ${className}`}
+      style={{ width: size * 1.9, height: size }}
+      role="img"
+      aria-label="Logotipo de Pizza Ranch, sabor artesanal"
+    >
+      <img
+        src={PIZZA_RANCH_LOGO_URL}
+        alt=""
+        draggable={false}
+        className="h-full w-full object-contain"
       />
     </span>
   );
@@ -294,7 +319,7 @@ export function Wordmark({
       </span>
       <span className="flex min-w-0 flex-col leading-none">
         <span className="font-sans text-[8px] font-medium uppercase tracking-[0.28em] text-gold/85 sm:text-[8.5px]">
-          Siete cartas · Una casa
+          Ocho cartas · Una casa
         </span>
         <span
           className={`mt-1.5 font-display font-medium tracking-[0.015em] text-cream ${
@@ -304,7 +329,7 @@ export function Wordmark({
           Rancho Sofía
         </span>
         <span className="mt-1.5 hidden items-center gap-1.5 font-sans text-[7.5px] uppercase tracking-[0.18em] text-cream/45 sm:flex">
-          Café · Crêpe · Bikery · Torazo · Cowbar · Country · Gourmet
+          Café · Crêpe · Bikery · Torazo · Pizza · Cowbar · Country · Gourmet
         </span>
       </span>
     </>

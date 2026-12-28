@@ -11,6 +11,7 @@ const VENUES: { id: VenueId; label: string; color: string; bar: string }[] = [
   { id: "crepe", label: "La Crêpe", color: "text-pink/90 hover:text-pink", bar: "bg-pink/70" },
   { id: "bikery", label: "Bikery", color: "text-mint/90 hover:text-mint", bar: "bg-mint/70" },
   { id: "torazo", label: "El Torazo", color: "text-amber/90 hover:text-amber", bar: "bg-amber/70" },
+  { id: "pizza", label: "Pizza Ranch", color: "text-[#f6c453]/90 hover:text-[#f6c453]", bar: "bg-[#e63946]/70" },
   { id: "cowbar", label: "Cowbar", color: "text-wood/90 hover:text-wood", bar: "bg-wood/70" },
   { id: "country", label: "Country Wings", color: "text-[#ff555b]/90 hover:text-[#ff555b]", bar: "bg-[#ee242c]/70" },
   { id: "gourmet", label: "Torazo Gourmet", color: "text-[#e9c45f]/90 hover:text-[#e9c45f]", bar: "bg-[#d9ad42]/70" },
@@ -79,7 +80,7 @@ export function Header() {
             className="shrink-0"
           />
 
-          <nav className="hidden items-center gap-3 xl:flex 2xl:gap-5" aria-label="Los locales">
+          <nav className="hidden items-center gap-3 2xl:flex 2xl:gap-4" aria-label="Los locales">
             {VENUES.map((venue) => (
               <button
                 key={venue.id}
@@ -115,7 +116,7 @@ export function Header() {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Abrir menú"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/85 transition-colors hover:border-gold/60 hover:text-gold xl:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/85 transition-colors hover:border-gold/60 hover:text-gold 2xl:hidden"
             >
               <MenuIcon className="h-5 w-5" />
             </button>
@@ -144,6 +145,7 @@ export function Header() {
                 { id: "crepe" as const, label: "La Crêpe", tone: "text-pink" },
                 { id: "bikery" as const, label: "Repostería Bikery", tone: "text-mint" },
                 { id: "torazo" as const, label: "Restaurante El Torazo", tone: "text-amber" },
+                { id: "pizza" as const, label: "Pizza Ranch", tone: "text-[#f6c453]" },
                 { id: "cowbar" as const, label: "Cowbar", tone: "text-wood" },
                 { id: "country" as const, label: "Country Wings", tone: "text-[#ff555b]" },
                 { id: "gourmet" as const, label: "El Torazo Gourmet", tone: "text-[#e9c45f]" },
@@ -178,7 +180,7 @@ export function Header() {
 
             <div className="mt-auto pt-10">
               <p className="font-display text-lg italic text-cream/50">
-                Siete cartas, una misma casa.
+                Ocho cartas, una misma casa.
               </p>
               <p className="mt-3 font-sans text-[10px] uppercase tracking-[0.22em] text-gold/60">
                 Flores · Comayagua, Honduras

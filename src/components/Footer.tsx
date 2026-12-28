@@ -30,8 +30,8 @@ export function Footer() {
           <div>
             <Wordmark />
             <p className="mt-5 max-w-[270px] text-[12.5px] font-light leading-relaxed text-cream/45">
-              Siete cartas bajo un mismo techo: café, crepería, repostería, parrilla,
-              bar, alitas y cocina gourmet. Hechos para disfrutarse sin prisa.
+              Ocho cartas bajo un mismo techo: café, crepería, repostería, parrilla,
+              pizzas, bar, alitas y cocina gourmet. Hechos para disfrutarse sin prisa.
             </p>
             <SocialFollow tone="light" className="mt-6" />
           </div>
@@ -73,6 +73,15 @@ export function Footer() {
                   className="text-[12px] font-light text-amber/80 transition-colors hover:text-amber"
                 >
                   Restaurante El Torazo
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => goToVenue("pizza")}
+                  className="text-[12px] font-light text-[#f6c453]/90 transition-colors hover:text-[#f6c453]"
+                >
+                  Pizza Ranch
                 </button>
               </li>
               <li>
@@ -161,7 +170,7 @@ export function Footer() {
                   Menú digital
                   <br />
                   <span className="font-sans text-[8.5px] uppercase tracking-[0.12em] text-cream/35">
-                    Café · Crêpe · Bikery · Torazo · Cowbar · Country · Gourmet
+                    Café · Crêpe · Bikery · Torazo · Pizza · Cowbar · Country · Gourmet
                   </span>
                 </span>
               </span>
@@ -181,7 +190,7 @@ export function Footer() {
 
         <div className="flex flex-col items-center gap-3 lg:mt-12 lg:gap-5 lg:border-t lg:border-cream/10 lg:pt-7 lg:flex-row lg:justify-between">
           <p className="order-2 text-center font-sans text-[9px] uppercase tracking-[0.14em] text-cream/30 lg:order-1 lg:text-left">
-            © {new Date().getFullYear()} Café Rancho Sofía · La Crêpe · Repostería Bikery · El Torazo · Cowbar · Country Wings · El Torazo Gourmet. Hecho con cariño en
+            © {new Date().getFullYear()} Café Rancho Sofía · La Crêpe · Repostería Bikery · El Torazo · Pizza Ranch · Cowbar · Country Wings · El Torazo Gourmet. Hecho con cariño en
             Honduras.
           </p>
           <div className="order-1 flex items-center gap-4 lg:order-2">

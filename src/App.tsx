@@ -10,7 +10,7 @@ import { Story, Visit } from "./components/Sections";
 import { Faq } from "./components/Faq";
 import { Footer } from "./components/Footer";
 import { MobileBar, Toast } from "./components/Chrome";
-import { DailyDish } from "./components/DailyDish";
+import { WinterDrinksPromo } from "./components/WinterDrinksPromo";
 import { Christmas } from "./components/Christmas";
 
 function ExtraInformation() {
@@ -45,7 +45,7 @@ function ExtraInformation() {
         <span className="flex items-center justify-between gap-3 font-display text-[1.3rem]">
           Más información <span className="font-sans text-xl text-gold group-open:rotate-45">+</span>
         </span>
-        <span className="mt-1 block font-sans text-[12px] text-cream/55">Historia de los siete menús y preguntas</span>
+        <span className="mt-1 block font-sans text-[12px] text-cream/55">Historia de los ocho menús y preguntas</span>
       </summary>
       <Story />
       <div id="preguntas"><Faq /></div>
@@ -58,7 +58,7 @@ function MobileVisit() {
     <section id="visitanos-movil" className="scroll-mt-[96px] bg-ink-2 px-5 py-7 text-cream lg:hidden">
       <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Visítanos</p>
       <h2 className="mt-2 font-display text-[1.65rem]">Flores, Comayagua</h2>
-      <p className="mt-1 text-[14px] text-cream/65">Café · La Crêpe · Bikery · El Torazo · Cowbar · Country Wings · Gourmet</p>
+      <p className="mt-1 text-[14px] text-cream/65">Café · La Crêpe · Bikery · El Torazo · Pizza Ranch · Cowbar · Country Wings · Gourmet</p>
       <p className="mt-1 text-[14px] text-cream/65">Todos los días · 7:00 am – 7:00 pm</p>
       <p className="mt-1 text-[14px] text-cream/65">{CONTACT.phone}</p>
       <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex rounded-full border border-gold/60 px-5 py-2.5 font-sans text-[12px] font-semibold text-gold">Cómo llegar ↗</a>
@@ -90,7 +90,7 @@ export default function App() {
         <Footer />
         <MobileBar />
         <Toast />
-        <DailyDish />
+        <WinterDrinksPromo />
         <Christmas />
       </div>
     </StoreProvider>

@@ -281,6 +281,18 @@ export function BullIcon(props: IconProps) {
   );
 }
 
+export function PizzaIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M4 4.5 20 8 12 21 4 4.5Z" />
+      <path d="M4 4.5c5 1.4 11 2.4 16 3.5" />
+      <circle cx="10" cy="9" r="1" />
+      <circle cx="14" cy="12" r="1" />
+      <circle cx="9" cy="14" r="1" />
+    </Base>
+  );
+}
+
 export function SandwichIcon(props: IconProps) {
   return (
     <Base {...props}>

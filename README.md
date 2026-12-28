@@ -1,6 +1,6 @@
 # Carta digital — Rancho Sofía
 
-Carta web de consulta con siete menús: Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo, Cowbar, Country Wings y El Torazo Gourmet. Incluye navegación entre cartas, búsqueda, precios en lempiras y código QR. No procesa pedidos.
+Carta web de consulta con ocho menús: Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo, Pizza Ranch, Cowbar, Country Wings y El Torazo Gourmet. Incluye navegación entre cartas, búsqueda, precios en lempiras y código QR. No procesa pedidos.
 
 ## Desarrollo
 

@@ -5,7 +5,7 @@ import { ArrowRightIcon, MinusIcon, PlusIcon } from "./Icons";
 const FAQS = [
   {
     q: "¿Cómo se usa esta carta digital?",
-    a: "Navega entre Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo, Cowbar, Country Wings y El Torazo Gourmet. Elige una categoría y consulta los nombres y precios. Esta página es solo para consultar las cartas.",
+    a: "Navega entre Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo, Pizza Ranch, Cowbar, Country Wings y El Torazo Gourmet. Elige una categoría y consulta los nombres y precios. Esta página es solo para consultar las cartas.",
   },
   {
     q: "¿Puedo usar el QR en la mesa del local?",
@@ -13,11 +13,11 @@ const FAQS = [
   },
   {
     q: "¿El QR abre la carta completa?",
-    a: "Sí. Quien lo escanee ve las siete cartas con precios en lempiras: café, crepas, repostería, El Torazo, Cowbar, Country Wings y El Torazo Gourmet.",
+    a: "Sí. Quien lo escanee ve las ocho cartas con precios en lempiras: café, crepas, repostería, El Torazo, Pizza Ranch, Cowbar, Country Wings y El Torazo Gourmet.",
   },
   {
     q: "¿Cuál es el horario?",
-    a: "Abrimos todos los días de 7:00 am a 7:00 pm, en Flores, Comayagua. Las siete cartas —incluidas Country Wings y El Torazo Gourmet— están bajo el mismo techo.",
+    a: "Abrimos todos los días de 7:00 am a 7:00 pm, en Flores, Comayagua. Las ocho cartas —incluidas Pizza Ranch, Country Wings y El Torazo Gourmet— están bajo el mismo techo.",
   },
   {
     q: "¿Puedo pedir ajustes o avisar alergias?",
@@ -42,7 +42,7 @@ export function Faq() {
                   <span className="italic text-gold-deep">frecuentes.</span>
                 </>
               }
-              description="Las siete cartas digitales de Rancho Sofía, el QR y tu visita."
+              description="Las ocho cartas digitales de Rancho Sofía, el QR y tu visita."
             />
             <button
               type="button"

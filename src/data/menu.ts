@@ -1,4 +1,4 @@
-export type VenueId = "cafe" | "crepe" | "bikery" | "torazo" | "cowbar" | "country" | "gourmet";
+export type VenueId = "cafe" | "crepe" | "bikery" | "torazo" | "pizza" | "cowbar" | "country" | "gourmet";
 
 export type Variant = {
   label: string;
@@ -103,6 +103,7 @@ export const IMG = {
   torazoLogo: "/el-torazo-logo.jpg",
   torazoSopa: "/torazo-sopa.jpg",
   torazoParrilla: "/torazo-parrilla.jpg",
+  pizzaLogo: "/pizza-ranch-logo.png",
   breakfast:
     "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=850&w=1000",
   nachos:
@@ -815,7 +816,7 @@ export const VENUES: Venue[] = [
     shortName: "Restaurante El Torazo",
     tagline: "Sabor ranchero",
     description:
-      "Restaurante El Torazo: desayunos, sopas, parrilla, taqueadas, pizzas y cerveza. El sabor ranchero de Rancho Sofía.",
+      "Restaurante El Torazo: desayunos, sopas, parrilla, taqueadas y cerveza. El sabor ranchero de Rancho Sofía.",
     accent: "amber",
     categories: [
       {
@@ -1130,27 +1131,6 @@ export const VENUES: Venue[] = [
         ],
       },
       {
-        id: "pizzas",
-        name: "Pizzas",
-        kicker: "Al horno",
-        blurb: "Cuatro sabores a L.300. La orilla de queso, a parte.",
-        image: IMG.pizza,
-        imageAlt: "Pizza de Restaurante El Torazo",
-        items: [
-          { id: "tz-pizza-tres", name: "Tres carnes", price: 300 },
-          { id: "tz-pizza-jamon", name: "Jamón", price: 300 },
-          { id: "tz-pizza-pepperoni", name: "Pepperoni", price: 300 },
-          { id: "tz-pizza-suprema", name: "Suprema", price: 300 },
-          {
-            id: "tz-pizza-orilla",
-            name: "Orilla de queso",
-            description: "Pizza con orilla de queso.",
-            price: 400,
-            tag: "Extra",
-          },
-        ],
-      },
-      {
         id: "cervezas",
         name: "Cervezas",
         kicker: "Bien fría",
@@ -1179,6 +1159,63 @@ export const VENUES: Venue[] = [
             id: "tz-cerveza-paulaner",
             name: "Paulaner",
             price: 150,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pizza",
+    name: "Pizza Ranch",
+    shortName: "Pizza Ranch",
+    tagline: "Sabor artesanal",
+    description:
+      "Pizza Ranch: pizzas artesanales al horno, con sabores para compartir.",
+    accent: "red",
+    categories: [
+      {
+        id: "pizzas",
+        name: "Pizzas",
+        kicker: "Al horno",
+        blurb: "Cuatro sabores a L.300. La orilla de queso, a parte.",
+        image: IMG.pizzaLogo,
+        imageAlt: "Pizza Ranch, sabor artesanal",
+        items: [
+          {
+            id: "tz-pizza-tres",
+            name: "Tres carnes",
+            description: "Pepperoni, longaniza y tocino con queso mozzarella.",
+            price: 300,
+            image: "/pizzas/tres-carnes.jpg",
+          },
+          {
+            id: "tz-pizza-jamon",
+            name: "Jamón",
+            description: "Jamón cocido con queso mozzarella.",
+            price: 300,
+            image: "/pizzas/jamon.jpg",
+          },
+          {
+            id: "tz-pizza-pepperoni",
+            name: "Pepperoni",
+            description: "Pepperoni con queso mozzarella.",
+            price: 300,
+            image: "/pizzas/pepperoni.jpg",
+          },
+          {
+            id: "tz-pizza-suprema",
+            name: "Suprema",
+            description: "Jamón, pimentón, champiñones, cebolla morada y aceitunas.",
+            price: 300,
+            image: "/pizzas/suprema.jpg",
+          },
+          {
+            id: "tz-pizza-orilla",
+            name: "Orilla de queso",
+            description: "Tomate, mozzarella y orilla rellena de queso.",
+            price: 400,
+            tag: "Extra",
+            image: "/pizzas/orilla-de-queso.jpg",
           },
         ],
       },

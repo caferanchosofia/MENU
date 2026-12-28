@@ -342,20 +342,158 @@
   }
 }
 
-.daily-dish-overlay {
+.winter-promo-overlay {
   animation: promoOverlayIn 0.28s ease-out both;
 }
 
-.daily-dish-overlay.is-leaving {
+.winter-promo-overlay.is-leaving {
   animation: promoOverlayOut 0.22s ease-in both;
 }
 
-.daily-dish-card {
+.winter-promo-card {
   animation: promoCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.daily-dish-card.is-leaving {
+.winter-promo-card.is-leaving {
   animation: promoCardOut 0.22s ease-in both;
+}
+
+.winter-promo-snow,
+.winter-promo-frost {
+  pointer-events: none;
+}
+
+.winter-promo-frost {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(185, 216, 232, 0.14), transparent 32%),
+    radial-gradient(circle at 88% 82%, rgba(185, 216, 232, 0.1), transparent 36%);
+  animation: winter-frost 7s ease-in-out infinite;
+}
+
+.winter-promo-flake {
+  position: absolute;
+  top: -10%;
+  will-change: transform;
+  animation: winter-fall var(--fall, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.winter-promo-flake > span {
+  display: block;
+  animation: winter-sway var(--sway-duration, 5s) ease-in-out infinite;
+}
+
+.winter-promo-snowflake {
+  display: inline-block;
+  animation: winter-float 4s ease-in-out infinite;
+}
+
+.santa-claus {
+  pointer-events: none;
+  overflow: visible;
+}
+
+.santa-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: santa-float 3.8s ease-in-out infinite;
+}
+
+.santa-wave {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: santa-wave 1.8s ease-in-out infinite;
+}
+
+@keyframes santa-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+@keyframes santa-wave {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+.winter-drink-card {
+  animation: drinkCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--drink-delay, 0ms);
+}
+
+.winter-drinks-feature {
+  animation: drinksFeatureIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 180ms;
+}
+
+@keyframes drinkCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drinksFeatureIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes winter-fall {
+  from {
+    transform: translateY(-12vh);
+  }
+  to {
+    transform: translateY(115vh);
+  }
+}
+
+@keyframes winter-sway {
+  0%,
+  100% {
+    transform: translateX(calc(-1 * var(--sway, 12px)));
+  }
+  50% {
+    transform: translateX(var(--sway, 12px));
+  }
+}
+
+@keyframes winter-frost {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes winter-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(4deg);
+  }
 }
 
 /* ===== Christmas decorations ===== */
@@ -440,5 +578,15 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .winter-promo-flake,
+  .winter-promo-flake > span,
+  .winter-promo-frost,
+  .winter-promo-snowflake,
+  .santa-float,
+  .santa-wave,
+  .winter-drink-card,
+  .winter-drinks-feature {
+    animation: none !important;
   }
 }

@@ -11,11 +11,13 @@ import {
 import { useStore } from "../store";
 import { SectionTitle, Ornament } from "./Brand";
 import { ActivitiesRibbon } from "./Activities";
+import { PizzaMenu } from "./PizzaMenu";
 import {
   ArrowRightIcon,
   BikeIcon,
   BullIcon,
   CakeIcon,
+  PizzaIcon,
   CoffeeIcon,
   CrepeIcon,
   GlassIcon,
@@ -180,6 +182,10 @@ export function Menu() {
     scrollToPrices();
   };
 
+  if (venue === "pizza") {
+    return <PizzaMenu />;
+  }
+
   return (
     <section
       id="carta"
@@ -196,19 +202,19 @@ export function Menu() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="lg:hidden">
             <p className={`font-sans text-[10px] font-semibold uppercase tracking-[0.2em] ${isCountry ? "text-[#ff555b]" : "text-gold-deep"}`}>Nuestra carta</p>
-            <h2 className={`mt-1 font-display text-[2rem] leading-tight ${isCountry ? "text-cream" : "text-ink"}`}>Las siete cartas</h2>
+            <h2 className={`mt-1 font-display text-[2rem] leading-tight ${isCountry ? "text-cream" : "text-ink"}`}>Las ocho cartas</h2>
           </div>
           <div className="hidden lg:block"><SectionTitle
             kicker="Nuestra carta"
             tone={isCountry ? "light" : "dark"}
             title={
               <>
-                Siete cartas.
+                Ocho cartas.
                 <br />
                 <span className={`italic ${isCountry ? "text-[#ff555b]" : "text-gold-deep"}`}>Una sola casa.</span>
               </>
             }
-            description="Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo, Cowbar, Country Wings y El Torazo Gourmet. Elige una carta."
+            description="Café Rancho Sofía, La Crêpe, Repostería Bikery, Restaurante El Torazo, Pizza Ranch, Cowbar, Country Wings y El Torazo Gourmet. Elige una carta."
           /></div>
 
           <div className="w-full shrink-0 lg:w-[360px]">
@@ -239,7 +245,7 @@ export function Menu() {
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:mt-10 lg:grid-cols-4 xl:grid-cols-7">
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:mt-10 lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-8">
           {VENUES.map((entry) => {
             const active = entry.id === venue;
             const labels: Record<VenueId, string> = {
@@ -247,6 +253,7 @@ export function Menu() {
               crepe: "La Crêpe",
               bikery: "Bikery",
               torazo: "El Torazo",
+              pizza: "Pizza Ranch",
               cowbar: "Cowbar",
               country: "Country",
               gourmet: "Gourmet",
@@ -296,6 +303,8 @@ export function Menu() {
                     <BikeIcon className="h-4 w-4 sm:h-5 sm:w-5" />
                   ) : entry.id === "torazo" ? (
                     <BullIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+                  ) : entry.id === "pizza" ? (
+                    <PizzaIcon className="h-4 w-4 sm:h-5 sm:w-5" />
                   ) : entry.id === "cowbar" ? (
                     <GlassIcon className="h-4 w-4 sm:h-5 sm:w-5" />
                   ) : entry.id === "country" ? (
@@ -347,7 +356,7 @@ export function Menu() {
           <div className="mt-12">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className={`eyebrow ${isCountry ? "text-[#ff555b]" : "text-gold-deep"}`}>Buscando en las siete cartas</p>
+                <p className={`eyebrow ${isCountry ? "text-[#ff555b]" : "text-gold-deep"}`}>Buscando en las ocho cartas</p>
                 <h3 className={`mt-2 text-[1.9rem] leading-tight ${isCountry ? "text-cream" : "text-ink"}`}>
                   “{query.trim()}” <span className={isCountry ? "text-cream/40" : "text-ink/35"}>· {results.length} resultados</span>
                 </h3>
